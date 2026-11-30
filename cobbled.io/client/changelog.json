@@ -2,19 +2,3148 @@
     "title": "CHANGELOG",
     "children": [
         {
-            "type": "text",
-            "label": "The below changelogs are from the shit v3 version:",
-            "size": 20
+            "type": "section",
+            "label": "v4.0.0",
+            "open": true,
+            "color": "red",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.11.30 at 17:31 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "text",
+                    "label": "No server exists yet."
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Copy-pasted UI code from [flingy.io](https://flingy.io) and `shared/` for now"
+                        }
+                    ]
+                }
+            ]
         },
         {
             "type": "text",
-            "label": "The below changelogs are from the old v2 version:",
+            "label": "The below changelogs are from the terrible v3 version:",
             "size": 20
+        },
+        {
+            "type": "section",
+            "label": "v3.0.3",
+            "open": false,
+            "color": "brown",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.10.10 at 00:04 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Rocks have more reasonable friction in rivers"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Disabling achievements actually works now"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Rock kicks are ever so slightly inaccurate to give some variance (2 deg)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Nerfed how much Max Health affects regen (+20 --> +10)"
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Lotsa performance optimisation for more fps:",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "Optimised entity rotations to use math instead of canvas rotations"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "The minimap now caches itself and only updates when needed"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "Tiles now get grouped smartly so they draw less rectangles"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "Other stuff"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "Result: My ancient laptop went from like 35 --> 60fps"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "Text now has a proper outline around the letters instead of a blurry shadow (this has a side effect of making outlines thicker but whatever)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Loads more debug info on fps"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Other minor tweaks"
+                        },
+                        {
+                            "type": "text",
+                            "label": "Now i'm already starting to code weather events for real, finally"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v3.0.2",
+            "open": false,
+            "color": "brown",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.10.08 at 17:37 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "text",
+                    "label": "HOW AM I CODING SO MUCH IN SO LITTLE TIME"
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Rivers carry rocks WAYYY better and they actually spread out while still avoiding obstacles and stuff"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Pillars are no longer a valid bridge anchor point (otherwise pillars make dotted bridges much easier)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Difficulty ramps up a bit faster (by Chunk 10)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "The queue now has a 20s AFK timer"
+                        },
+                        {
+                            "type": "point",
+                            "label": "`EncodePacket()` now uses the most of the data space, making all direction data (and rockHP) much more precise"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Fixed a bug where rocks would stay dead infinitely on the very first match specifically fsr"
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "IT NOW RENDERS AT YOUR DISPLAY'S REFRESH RATE!!! no more fixed 30fps yay! enjoy! <@677919063212687361> this is great news for you lol"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Client-side prediction is now perfect (i think)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Dying rocks between 0-1HP get whiter until they die"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Added the `WHAT IS GOING ON!?` achievement (39/41 planned achievements added now!)",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "You get this when your chunk generates 3+ weather events at once. (events don't actually properly exist yet but yeah)"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "Bug fix with `TOO HOT` achievement getting earned when you actually drowned lol"
+                        },
+                        {
+                            "type": "text",
+                            "label": "**What's left? (not too much): **"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Maybe giving rivers/ravines a bit of *wiggle*"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Actual weather events"
+                        },
+                        {
+                            "type": "point",
+                            "label": "The end of the world"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v3.0.1",
+            "open": false,
+            "color": "brown",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.10.08 at 00:36 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "text",
+                    "label": "so big, it could have been v3.1.0 instead",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Biomes now blend, and 16 tiles get replaced with rocks/pillars",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "Pillars are walls that you cannot break and must move around"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "Generation difficulty is now curved using a better system"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Added the Revive Gem, costing 1 of each ore:",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "You can choose a spectator to revive, and they get 15s to accept or else they get AFK timeout and your ores are refunded"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "Revived people have 5s spawn immunity"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "Rivers now spawn sticks and rocks that flow along the river!",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "Sticks drop 1 wood when broken and deal 3x less damage than rocks"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "64% --> 100% of ores transfer because splitting 1 ore is kinda impossible-"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Water damage -1HP/tick --> -1.7HP/tick"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Loads of bug fixes"
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Player List at the top right shows every name and their HP + resources"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Hovering over most items now give a tooltip that explains it"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Updated achievements (38/41 complete)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "You can now delete tiles in your hotbar [F]"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Debug [I] displays even more information"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Other visual changes and lotsa bug fixes"
+                        },
+                        {
+                            "type": "text",
+                            "label": "I hope I didn't forget anything lol, it's a *lot*",
+                            "opacity": 0.5,
+                            "size": 15
+                        },
+                        {
+                            "type": "text",
+                            "label": "Also, as a test I'm gonna be running this overnight on my ~~slow~~ server laptop to see if it explodes or not (idk how performant this is yet lol). Feel free to playtest at [cobbled.io](https://cobbled.io) :D"
+                        },
+                        {
+                            "type": "text",
+                            "label": "(achievements are temporary btw)",
+                            "opacity": 0.5,
+                            "size": 15
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v3.0.0",
+            "open": false,
+            "color": "brown",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.10.05 at 02:02 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "text",
+                    "label": "WOW A NEW VERSION!!! I have recoding cobbled.io to be waaay more interesting and fun and awesome yeay! :D"
+                },
+                {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
+                    "type": "text",
+                    "label": "### **What's gonna be different?**"
+                },
+                {
+                    "type": "text",
+                    "label": "Instead of pointlessly farming XP (number go higher), you will instead work with a team (or alone) to try and survive the enviroment as long as you can."
+                },
+                {
+                    "type": "text",
+                    "label": "You will keep moving right, gathering resources so you can build bridges to cross rivers and ravines, all while avoiding weather that gets progressively crazier..."
+                },
+                {
+                    "type": "text",
+                    "label": "You can find ores along the way, which are now used to upgrade your stats! (replaces the old and boring XP system)"
+                },
+                {
+                    "type": "text",
+                    "label": "It will also be a lot more balanced, so you no longer will be 18x weaker at level 0 like old cobbled.io lol"
+                },
+                {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
+                    "type": "text",
+                    "label": "It currently has:"
+                },
+                {
+                    "type": "point",
+                    "label": "All the core mechanics (gathering, crafting, building, etc)"
+                },
+                {
+                    "type": "point",
+                    "label": "3 biomes:",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Grass fields (no more ground damage yeay!)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Desert (sand burns your feet)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Magma fields (magma REALLY BURNS oww!)"
+                        }
+                    ]
+                },
+                {
+                    "type": "point",
+                    "label": "Reworked stats:",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Condensed/removed old stats and added new ones"
+                        },
+                        {
+                            "type": "point",
+                            "label": "You now use ores to upgrade (XP is removed)"
+                        }
+                    ]
+                },
+                {
+                    "type": "point",
+                    "label": "nearly 40 achievements"
+                },
+                {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
+                    "type": "text",
+                    "label": "What's gonna be added:"
+                },
+                {
+                    "type": "point",
+                    "label": "Weather events that progressively get worse"
+                },
+                {
+                    "type": "point",
+                    "label": "Better world generation, maybe more biomes, maybe some physical obstacles"
+                },
+                {
+                    "type": "point",
+                    "label": "Ability to revive teammates"
+                },
+                {
+                    "type": "point",
+                    "label": "Other polish and cool stuff"
+                },
+                {
+                    "type": "point",
+                    "label": "Something waiting at the end of the world... :P"
+                },
+                {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
+                    "type": "text",
+                    "label": "Obviously the game is still in Beta, and I'll be working on it loads. There will be bugs, and sometimes the server will be offline. I'll announce it when it properly releases and maybe make a YouTube video too ;)"
+                }
+            ]
+        },
+        {
+            "type": "text",
+            "label": "The below changelogs are from the old but gold v2 version:",
+            "size": 20
+        },
+        {
+            "type": "section",
+            "label": "v2.7.1",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.07.23 at 17:03 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Same minor tweaks/fixes as flingy.io"
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Added while outline to text on nametags, and the boss now has a nametag"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Fixed a bug with server selector using stale cache"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.7.0",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.04.23 at 13:59 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "*Actually* fixed the connection time bug"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Crimson boulders can now spawn anywhere, not just (0,0)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Crimson boulders now explode rocks on death"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Buffed crimson boulder HP 100k --> 250k"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Can now record the game state to a file"
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Can play this file like a video",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "you will need to go in console and run `loadVideo()` then `startVideoPlayback()` as there's no UI for it rn"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "Controls: `V` to show/hide info, `K`/`space` to pause/unpause, ← → to seek single frame, `J` `L` to seek 10s, ↑ ↓ to change playback speed, `[` `]`to cycle through player POVs, `P` to toggle spectate mode (camera follows player), WASD to move camera freely, scroll to zoom in/out"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "Added toggle hitboxes (B)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Crimson boulders have a crazy visual effect while it's dying"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.6.2",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.04.21 at 22:54 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Updated the rare crimson boulders to be cooler :P"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Also no longer culls crimson boulders from packets"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Fixed a bug with connection times being slow because the server was initialising players with an up to 3.3s packet throttling delay lol"
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Added crack lines on boulders and bosses when they're low on HP"
+                        },
+                        {
+                            "type": "point",
+                            "label": "You can now only accept an invite once per device"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Re-added client-side prediction for players, it should be less buggy now lol"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Added a crimson red haze thing to signal where the crimson boulder spawned"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Fixed bugs:",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "`Unknown Boulder` name tag when faced with a crimson/anniversary boulder"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.6.1",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.04.20 at 21:22 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Updated firebase structure"
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "New achievement: **Recruiter**, you get it by inviting someone!",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "Press the bottom left invite button to get an invite link"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "Updated firebase structure",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "Local storage (e.g. achievements) now save on the cloud meaning you can import your achievements to a new device!",
+                                    "children": [
+                                        {
+                                            "type": "point",
+                                            "label": "To get an import link, press the invite button and change `?invite=` to `?import=` that's it! Then open that link on your new device :)"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "You can now press L to copy a link like https://cobbled.io?server=cobbled_ffa_1058 to invite someone to the server you're on"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.6.0",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.03.17 at 13:36 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "text",
+                    "label": "I'M BACK"
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Added weather events! They happen every 30 minutes.",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "The first event I added are *tornadoes*, they suck up rocks and fling them around!"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "When the server closes, the entire map becomes the border (increased damage from misses)"
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Now renders the tornado (for now it's a basic circle but I'll improve the model at some point)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Map turns gray when server closes"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.5.2",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.03.08 at 00:25 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Improved UI on server"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Improved server closing:",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "Once everyone is dead it immediately closes fully"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "Can no longer close more than once"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "Players unfrozen to make \"last standing\" achievement fairer"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "label": "note to self, they shouldn't be able to re-freeze either",
+                            "opacity": 0.5,
+                            "size": 15
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Added rendering settings; there's no UI for it yet, but you can go in console and change `renderingMode.rocks == 2` (same with boulders etc)",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "You don't need to change these anyway, unless you're joining a server with 200x rock spawn rates or something"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "I will add a settings button in a later update"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.5.1",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.03.08 at 00:25 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "text",
+                    "label": "delayed changelog - did this 2-3 days ago I think..?",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Now uses a new respawnXP formula so you don't lose as much early-game"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Now sends `rockSize` data in preperation for future stuff :P"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Missing steps no longer cause exponential damage, to make the game much fairer (<@1389910237481402388> inspired the idea)",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "used to be 10>20>30>40% etc, but now it's a constant 10% dmg each time you miss"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "Fixed a bug where playing a sound (when someone joined) too many times crashed the server XD"
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Now renders entity type, e.g. `Mega Boulder`, `Sanctuary` above it."
+                        },
+                        {
+                            "type": "point",
+                            "label": "Mostly fixed upgrading using mouse on pc"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.5.0",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.03.01 at 17:42 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Bug fixes:",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "No longer sends data to the wrong person"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "Now removes duplicate connections on the same player"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Added a tutorial for new players, along with 2 new achievements: `First Steps` and `Complete the Tutorial`"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Added mobile support! :D"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.4.4",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.02.26 at 21:11 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Nerfed boss XP 100k --> 75k to be more balanced"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Now culls sanctuaries that are > 5000 units away in X/Y axis",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "Did this to keep performance good even on massive 64k unit maps lol (normally it's 1.5k units but yea why not)"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "Uses client's camera position to also cull entities when spectating (instead of sending the whole map)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Bug fixes:",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "`updateConfig` now works I think"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "`shake` packet (screen shake) now sends to the correct person"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Now calculates how long a sanctuary will last for before dying, and displays it so you know how long you can AFK for"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Now shares camera position for spectating"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Slightly changed the way achievements are validated (to hopefully better prevent losing progress)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Bug Fix:",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "Fixed server select buttons (they stopped working)"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.4.3",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.02.24 at 21:20 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Fixed a bug with player directions getting screwed when the \"right\" foot landed"
+                        },
+                        {
+                            "type": "text",
+                            "label": "(temp fix, the issue is deeper but idk how to fix that)",
+                            "opacity": 0.5,
+                            "size": 15
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Added a status notification thing on the top left"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Added markdown support for *italic,* **bold,** and ***both*** when rendering text."
+                        },
+                        {
+                            "type": "point",
+                            "label": "The arrow on your foot now squishes/stretches depending on your speed mode"
+                        },
+                        {
+                            "type": "point",
+                            "label": "You can now click on the upgrade button to upgrade that stat",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "This makes it *technically possible* to play on mobile and level up. not fun, but possible :P"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "You can now press `F` to show FPS+MSPT+Ping, instead of the entire debug menu"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Added the logo to the tab icon thing"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Bug fixes:",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "No longer shows the \"upgrade your stats\" message on the menu screen"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "A lot of other minor stuff"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.4.2",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.02.23 at 15:30 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Automatically switches to a backup signalling server if the main one goes down"
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Connects to the signalling server of the game server's choice"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Made player rendering around 8x shorter lol"
+                        },
+                        {
+                            "type": "text",
+                            "label": "I did this update because the signalling server I was using went down yesterday, meaning it was impossible to join my game server. Now you can play again! :D",
+                            "opacity": 0.5,
+                            "size": 15
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.4.1",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.02.01 at 18:25 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Sitched mode bug fixes:",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "Fixed a bug with initialising players in Stitched mode"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "Fixed a bug where the wrong foot would take damage from rocks"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Fixed a NaN bug with the health bar"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Finally added SERVER SELCTION WOOO",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "This means I can finally run multiple servers at once! :D"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.4.0",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.01.31 at 19:34 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Added the Stitched gamemode! [discord suggestion link](https://discord.com/channels/929466840353218591/1462794163262066892)",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "The client's rendering is fhfhgghfgfg rn but I will update that next"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "Nerfed all regen by -21.4% as it's kind of op to have max both regen in fights"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Backups now store the highest XP you had that day"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Sanctuaries no longer spawn too close to each other"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Added ⁨`hpMultiplier`⁩"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Bug Fixes:",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "Fixed death messages not sending"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "Others I can't remember"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Slightly altered rendering for Stitched (will need more work)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Slightly updated the debug menu"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.3.3",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.01.22 at 23:08 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Buffed passiveRegen by +16.7%, and nerfed activeRegen by -12.6%"
+                        },
+                        {
+                            "type": "text",
+                            "label": "This makes it closer to how I originally intended it: activeRegen is better in situations where you're speedy and kicking multiple rocks, while passiveRegen is useful everywhere else and when there's little rocks around you. Meaning it's best to upgrade both stats for the best of both worlds, while leaning more on the stat that most suites your playstyle",
+                            "opacity": 0.5,
+                            "size": 15
+                        },
+                        {
+                            "type": "point",
+                            "label": "Bug Fixes:",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "Boss rocks can no longer spawn if the server is closed"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "Other fixes/tweaks"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "You can now middle click instead of pressing A if you wish"
+                        },
+                        {
+                            "type": "point",
+                            "label": "More loading screen tips (29 total)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "tieny loading animation"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.3.2",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.01.21 at 20:49 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Now backups achievements incase something goes wrong lol"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Can now send private notifications to players"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Altered achievement encoding a little"
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Added a rock death animation!"
+                        },
+                        {
+                            "type": "point",
+                            "label": "You can now toggle the leaderboard via `tab`"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Now clamps progress values on achievements to avoid errors"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Small tweaks"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.3.1",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.01.20 at 20:31 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "||Added even more easter eggs 👀||"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Added more config (`startingLevel`)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "The \"last player standing\" achievement works now"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Fixed a LOT of bugs with encoding achievements 😭"
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Client-side prediction was causing issues, so I temporarily removed it."
+                        },
+                        {
+                            "type": "point",
+                            "label": "Added loading screen tips! (You can suggest additions to this)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "HUD no longer shows on the menu screen, only when you're ingame"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Readded client-side prediction, but only for rocks (player prediction was glitchy)"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.3.0",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.01.17 at 22:18 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Now encodes packets using byte buffers (decreased ~17KB to ~5.3KB)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Lotsa bug fixes, including:",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "Fixed avgFps calculation"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "Player joining now works again"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Decodes packets using v1"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.2.5",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.01.11 at 20:45 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "If the client lags behind, the server throttles packets to help it catch up. Good for lag spikes or if you're playing on a trash connection."
+                        },
+                        {
+                            "type": "point",
+                            "label": "Now auto-detects some issues and sends it to `#server-status`"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Fixed sanctuary culling bug"
+                        },
+                        {
+                            "type": "point",
+                            "label": "||*secret entity added*||"
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Achievement versions are stored incase I ever need to overhaul them and transfer progress in the future"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Updated rendering"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.2.4",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.01.04 at 17:35 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "No longer sends data that would be outside your screen anyway, unless dead (for spectating)",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "This improved data/sec greatly, which should help with input delay:",
+                                    "children": [
+                                        {
+                                            "type": "point",
+                                            "label": "Without boss: 450KB/s --> 60-90KB/s (small map btw)"
+                                        },
+                                        {
+                                            "type": "point",
+                                            "label": "With 1 boss: 690KB/s --> 60-200KB/s (higher end only if you're near the boss ofc)"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "I can still improve it further but it's a good start!"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "some tiny change I forgot"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.2.3",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.12.31 at 16:11 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Now sends discord messages in `#server-status`"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Closes properly"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Dead entities are no longer processed"
+                        },
+                        {
+                            "type": "text",
+                            "label": "**Client**"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Dead/offscreen entities no longer render (*huge* performance boost!)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Added a small mouse deadzone near the centre so you can stay in place easier"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Controller now vibrates when you miss steps"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.2.2",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.12.31 at 01:36 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Bug fixes:",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "The server attempts to reconnect to PeerJS if it disconnects for some reason"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "The anniversary achievement works now"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Added **controller support!**",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "Left stick to move, L3 or A to stop, left/right triggers to speed down/up, right stick or dpad up/down to select stats and X to upgrade stat."
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "Press `C` (or gamepad `Y`) to switch control modes (keyboard/controller)"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "Added client-side prediction to smoothen ping spikes"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Fixed a bug with shift + letter causing keys to not unpress properly and get you stuck (`@galadeus` found this bug some time ago)"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.2.1",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.12.24 at 16:19 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Added kill credits for players and bosses (so you can get XP now)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Added achievements:",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "19-23: Achievements for killing players"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "32-34: Achievements for killing bosses"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "This brings us to a total of 80% of planned achievements in the game! yeay"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Sanctuaries now flash red when they are about to die"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Added a Discord button"
+                        },
+                        {
+                            "type": "point",
+                            "label": "MORE DEBUG: Achievements show their ID and removes \"coming soon\" label"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.2.0",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.12.22 at 19:14 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "text",
+                    "label": "**Server: **"
+                },
+                {
+                    "type": "point",
+                    "label": "Added the **Boulder Boss!** (name ideas would be appreciated)",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "This is an 8-sided supersized boulder that constantly spawns 8 rocks all around it every second. It has 10,000HP, and cannot regenerate."
+                        },
+                        {
+                            "type": "point",
+                            "label": "The boss hurls rocks at you (50 dmg), which you can then use to damage the boss back."
+                        },
+                        {
+                            "type": "point",
+                            "label": "Strategy: The high health means it's impractical to kill it from afar, encouraging you to actually get close enough to use the deposited rocks for your own advantage, albeit taking damage yourself."
+                        }
+                    ]
+                },
+                {
+                    "type": "point",
+                    "label": "Buffed all regen by 20%"
+                },
+                {
+                    "type": "point",
+                    "label": "Fixed a bug with rocks being in a superposition of both alive and dead when HP is a decimal between 0-1HP (lol)"
+                },
+                {
+                    "type": "text",
+                    "label": "**Client: **"
+                },
+                {
+                    "type": "point",
+                    "label": "If an entity's health bar isn't visible from below an entity, the health bar moves above of the entity so you can see it"
+                },
+                {
+                    "type": "point",
+                    "label": "If a rock has 1 kick left, a crack is shown on the rock"
+                },
+                {
+                    "type": "point",
+                    "label": "Debug now also renders exact HP for each entity"
+                },
+                {
+                    "type": "point",
+                    "label": "Death/menu screen is less dark now, and now states the correct reason for your death"
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.1.2",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.12.21 at 20:27 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "text",
+                    "label": "I'm back at it guys"
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Nerfed HP formula by 33% to make pvp not take forever",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "Old: `150+(level*6))+(maxHealth*60` Now: `100+(level*4))+(maxHealth*40`"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "Missed steps are less quick to punish now:",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "Old: 10>30>50%, Now: 10>20>30>40>50%"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "Now disconnects inactive connections after 10s"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Now tells the client when they missed a rock"
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Rocks/boulders are no longer perfect shapes, but are jagged, just like old cobbled.io! :D"
+                        },
+                        {
+                            "type": "text",
+                            "label": "(I figured out how to turn svg's from old cobbled.io into points for new cobbled.io)",
+                            "opacity": 0.5,
+                            "size": 15
+                        },
+                        {
+                            "type": "point",
+                            "label": "The camera now shakes when you miss a rock"
+                        },
+                        {
+                            "type": "point",
+                            "label": "If the connection to the server hasn't been updated in 10 seconds, you now disconnect with an error message."
+                        },
+                        {
+                            "type": "point",
+                            "label": "Fixed bugs:",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "Client no longer saves XP/level progress when achievements are disabled."
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "Disconnection screen is properly sized now"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "label": "Also, don't forget to drop your ideas in `#game-suggestions` for what I should change next! ;)"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.1.1",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.12.09 at 00:02 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Due to new players thinking big boulders are just as safe as rocks (and then dying):",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "You can now step on boulders to only take 5% damage (safer than stepping on nothing). Max Health does not lower this percentage."
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "Stepping on boulders now damages them based on Kick Damage (half dmg than a kicked rock; still may need a nerf tho)",
+                                    "children": [
+                                        {
+                                            "type": "point",
+                                            "label": "This ensures mega boulders not infinite sources of survival so they can't just replace sanctuaries, while also keeping regular rock-kicking viable for killing boulders."
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "label": "`@quasll` helped think of the solutions I implemented above",
+                            "opacity": 0.5,
+                            "size": 15
+                        },
+                        {
+                            "type": "point",
+                            "label": "Now only gives achievements if they are enabled"
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Newly obtained achievements now display ingame for a few seconds."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.1.0",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.12.04 at 20:38 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Added **achievements!**",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "61% out of 54 of planned achievements have been added"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Renders an achievement carousel on the right side, which you can scroll through"
+                        },
+                        {
+                            "type": "text",
+                            "label": "Although this announcement is short, 33 achievements is no small feat",
+                            "opacity": 0.5,
+                            "size": 15
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.0.2",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.12.02 at 08:06 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Fixed bugs:",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "Upgrading maxHealth now gives HP proportional to your %HP, so that the %HP doesn't lower"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "You no longer spawn with 150 hp all the time; it spawns your actual max health"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "Fixed a regen and hp gain bug where ig I accidently deleted a parenthesis randomly somehow"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "Added rock variation (6-8 sides)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Scales sanctuary damage based on mode, so you can't extend the timer by holding shift (and vice versa)"
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Now saves username and achievements to local storage"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Now stores achievement data from server",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "This is to prepare for THE ACHIEVEMENT UPDATE WOW (soon!)"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "Renders rocks based on how many sides they have",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "They don't apply offsets to positions yet to make them look more jagged like old cobbled.io because that's really hard without an svg editor. Trust me when I say it took 2 HOURS to find the proper points for THE FLIPPING PLAYER ARROWS adshfsadhffhhfsdf"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "Added debug menu when holding `I`"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.0.1",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.12.01 at 18:25 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "text",
+                    "label": "The launch (v2.0.0) was buggy (sadly), but `@galadeus` (thanks a lot! :D) helped find some of the major issues yesterday, and now they are (hopefully) fixed."
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Now gives the player time to upgrade their stats before they start moving"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Buffed sanctuaries a lot:",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "Sanctuaries have 10,000HP --> 100,000HP"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "Sanctuaries now heal over time instead of dying over time, so that players can visit a sanctuary at full health (5/tick, 30tps)"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "Sanctuaries take 600dmg/step now, so from full health you can afk for 11 minutes now!"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "Sanctuaries now have an overflow HP bar, so it will still respawn elsewhere eventually if no one is using it for 5.5min (10/tick)"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "Bug fixes:",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "Fixed a firebase resetting error"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "Fixed a bug where the client was never told it was being disconnecteda"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Added the sanctuary respawn bar to rendering (yellow)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Added labels to sanctuary bars"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Added a leaderboard!"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Made the menu render all the time (not just only when you connected)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Added connection error screens"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Added some local notifications:",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "\"You must step on small rocks to survive!\""
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "\"Upgrade your stats before you spawn!\""
+                                }
+                            ]
+                        },
+                        {
+                            "type": "point",
+                            "label": "Fixed a ton of bugs:",
+                            "children": [
+                                {
+                                    "type": "point",
+                                    "label": "Fixed player spawning and menu problems (if you had high ping the game used to think you instantly died then undied then pressed enter somehow and it was a total mess)"
+                                },
+                                {
+                                    "type": "point",
+                                    "label": "Fixed some dumb firebase thing (was partly server's fault)"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.0.0",
+            "open": false,
+            "color": "burgundy",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.11.30 at 14:38 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "text",
+                    "label": "# Cobbled.io is official!!!"
+                },
+                {
+                    "type": "text",
+                    "label": "@everyone **GO GOOGLE [cobbled.io](https://cobbled.io) NOW**"
+                },
+                {
+                    "type": "text",
+                    "label": "I bought the domain for *cobbled.io*, so it's an official website now! :D"
+                },
+                {
+                    "type": "text",
+                    "label": "I also **ADDED MULTIPLAYER**, and moved the entire game from PenguinMod to *actual* ***JavaScript!***"
+                },
+                {
+                    "type": "text",
+                    "label": "so yeah, this is your opportunity to play with a dev so don't miss out!",
+                    "opacity": 0.5,
+                    "size": 15
+                }
+            ]
         },
         {
             "type": "text",
             "label": "The below changelogs are from the very old v1 version:",
             "size": 20
+        },
+        {
+            "type": "section",
+            "label": "v1.5.2",
+            "open": false,
+            "color": "cyan",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.08.12 at 12:18 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "You now take less damage when missing rocks until lvl 15 (smooth cut)"
+                },
+                {
+                    "type": "point",
+                    "label": "Fixed XP gain from rare boulder variants"
+                },
+                {
+                    "type": "point",
+                    "label": "Added the 4 rare boulder-related achievements",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "You now only get the achievement by killing a rare boulder, not simply damaging it"
+                        },
+                        {
+                            "type": "point",
+                            "label": "The exception is the crimson boulder, since its HP is so high. Instead, you get the achievement just by existing near it for a while"
+                        }
+                    ]
+                },
+                {
+                    "type": "point",
+                    "label": "The crimson boulder now has a massive red haze to find it easier, and a notification also appears when it spawns. It now also always spawns at the middle of the map"
+                },
+                {
+                    "type": "text",
+                    "label": "This was meant to be a tiny update, but I got a bit carried away 😭",
+                    "opacity": 0.5,
+                    "size": 15
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.5.1",
+            "open": false,
+            "color": "cyan",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.07.30 at 14:42 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "text",
+                    "label": "Quick update, fixed a bug with text being in the wrong positions"
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.5.0",
+            "open": false,
+            "color": "cyan",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.07.28 at 16:07 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "Added Sanctuaries! These are safe zones where you won't take damage from missing rocks - useful for taking a quick break!",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "They eventually fade out, but they fade faster when you step on them."
+                        },
+                        {
+                            "type": "point",
+                            "label": "The timer takes the average damage over 10s, so give it a moment to stabilize before planning your break!"
+                        }
+                    ]
+                },
+                {
+                    "type": "point",
+                    "label": "Added an XP bar"
+                },
+                {
+                    "type": "point",
+                    "label": "All bars on the HUD now move smoothly"
+                },
+                {
+                    "type": "point",
+                    "label": "Tweaked the saturation of all colors"
+                },
+                {
+                    "type": "point",
+                    "label": "Reworked the levelling system to use lists instead of being hardcoded"
+                },
+                {
+                    "type": "point",
+                    "label": "Minor bug fixes"
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.4.4",
+            "open": false,
+            "color": "cyan",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.07.23 at 14:02 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "text",
+                    "label": "<@&1306338467969634384>"
+                },
+                {
+                    "type": "point",
+                    "label": "Reworked the notification system to no longer use presets, but use custom messages!",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Fixed a bug that duplicated existing notifications, causing insane lag"
+                        }
+                    ]
+                },
+                {
+                    "type": "point",
+                    "label": "Fixed scaling of the HUD as you upgrade the FOV stat."
+                },
+                {
+                    "type": "point",
+                    "label": "Other minor bug fixes"
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.4.3",
+            "open": false,
+            "color": "cyan",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.07.11 at 18:17 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "Made a proper upgrade menu! It isn't ugly anymore, and you can actually see how much you upgraded XD",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "*Note: You cannot click to upgrade yet - you still gotta use the number keys*"
+                        }
+                    ]
+                },
+                {
+                    "type": "point",
+                    "label": "Fixed a bug so minor that I don't even remember what it was"
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.4.2",
+            "open": false,
+            "color": "cyan",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.03.10 at 18:45 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "Boulders now save their size in a list. (This means other sprites can now tell how big the boulder actually is instead of guessing.)",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Due to this, we fixed a bug with health bars thinking iron/gold/diamond boulders are absolutely massive"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Rocks now check if they are precisely inside the rock based on its size (instead of assuming it's 4.5 grid squares, which led to some bugs)"
+                        }
+                    ]
+                },
+                {
+                    "type": "point",
+                    "label": "Also fixed a bug where rocks *always* hit twice, even though it's not duplicated (This also creates a new bug, where duplicated rocks hit a second time even though the rock already died, but it's better than before)"
+                },
+                {
+                    "type": "point",
+                    "label": "Right-clicking now also negates Kick Speed upgrades, so the rocks won't go any faster."
+                },
+                {
+                    "type": "point",
+                    "label": "Added a settings button (Placeholder for when we add settings or other buttons)"
+                },
+                {
+                    "type": "point",
+                    "label": "Boulders also now vary in number based on the map size and target density"
+                },
+                {
+                    "type": "point",
+                    "label": "Added a minimap"
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.4.1",
+            "open": false,
+            "color": "cyan",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.03.09 at 14:53 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "Made commands work much better (works with only 1 string instead of multiple inputs)"
+                },
+                {
+                    "type": "point",
+                    "label": "Added the \"Back for more?\" and \"Dedicated\" achievements"
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.4.0",
+            "open": false,
+            "color": "cyan",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.03.08 at 15:10 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "Reworked the menu screen!",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Added a server select at the top of the screen. It's a placeholder for when we actually add servers :)"
+                        },
+                        {
+                            "type": "point",
+                            "label": "All buttons and everything load immediately instead of only when you connect"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Reworked the layout of some stuff"
+                        }
+                    ]
+                },
+                {
+                    "type": "point",
+                    "label": "Added a reporting system!",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "You can report any issues with the game via the **Report an issue** button on the menu screen."
+                        },
+                        {
+                            "type": "point",
+                            "label": "The game will automatically send any error messages if any, otherwise you will type your own message."
+                        }
+                    ]
+                },
+                {
+                    "type": "point",
+                    "label": "Achievements now have colors! Unclaimed achievements are greyed out."
+                },
+                {
+                    "type": "point",
+                    "label": "Your username is now saved to cookies"
+                },
+                {
+                    "type": "point",
+                    "label": "When you respawn, you now have up to 14 seconds to quickly upgrade all your stats before you actually respawn."
+                },
+                {
+                    "type": "point",
+                    "label": "Bug fixes with layering"
+                },
+                {
+                    "type": "point",
+                    "label": "Other bug fixes!"
+                },
+                {
+                    "type": "text",
+                    "label": "I also reset achievements (No one has them saved anyway since the PenguinMod servers are SOMEHOW still down.)"
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.3.2",
+            "open": false,
+            "color": "cyan",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.02.03 at 18:07 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "The number of rocks now depend on the map size, and the selected rock density."
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.3.1",
+            "open": false,
+            "color": "cyan",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.02.02 at 20:55 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "Added even more achievemets! (I lost count)"
+                },
+                {
+                    "type": "point",
+                    "label": "Removed a few boring achievements"
+                },
+                {
+                    "type": "point",
+                    "label": "Re-ordered the achievements to make more sense"
+                },
+                {
+                    "type": "point",
+                    "label": "Added an anniversary reminder for 10th January onwards"
+                },
+                {
+                    "type": "point",
+                    "label": "Added an achievement for attending the anniversary (23ʳᵈ January)"
+                },
+                {
+                    "type": "point",
+                    "label": "Bug fixes"
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.3.0",
+            "open": false,
+            "color": "cyan",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.02.01 at 18:07 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "Added **32 achievements!**"
+                },
+                {
+                    "type": "point",
+                    "label": "Achievements save using cookies"
+                },
+                {
+                    "type": "point",
+                    "label": "There is a scrolling carousel that displays all the achievements. Uncompleted achievements are greyed out."
+                },
+                {
+                    "type": "point",
+                    "label": "Achievements you get while playing will momentarily display themselves on the screen."
+                },
+                {
+                    "type": "point",
+                    "label": "There are 49 total achievements in the carousel. There's a \"coming soon\" label on achievements that haven't been added yet."
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.2.5",
+            "open": false,
+            "color": "cyan",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.01.31 at 21:18 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "Started work on adding Achievements! (Adding all the labels & sprites & more)"
+                },
+                {
+                    "type": "point",
+                    "label": "Added the **Cookies** extension for when Achievements are fully coded"
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.2.4",
+            "open": false,
+            "color": "cyan",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.01.23 at 18:54 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "text",
+                    "label": "The official release was:"
+                },
+                {
+                    "type": "point",
+                    "label": "Added rare variants of boulders (iron, gold, diamond, and the stupendously rare crimson variant.)"
+                },
+                {
+                    "type": "point",
+                    "label": "Bug fixes"
+                },
+                {
+                    "type": "point",
+                    "label": "Last minute changes"
+                },
+                {
+                    "type": "point",
+                    "label": "Added an easter egg :)"
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.2.3",
+            "open": false,
+            "color": "blue",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.01.21 at 13:00 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "Commands no longer go through unless the game can verify your legitimacy."
+                },
+                {
+                    "type": "point",
+                    "label": "Commands are now logged"
+                },
+                {
+                    "type": "point",
+                    "label": "Boulders now have a health bar under them once damaged"
+                },
+                {
+                    "type": "point",
+                    "label": "Fixed a bug where 1 of the boulders were hidden under the map"
+                },
+                {
+                    "type": "point",
+                    "label": "Fixed a bug where `original_health` didn't work most of the time."
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.2.2",
+            "open": false,
+            "color": "blue",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.01.19 at 18:26 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "Tweaked the values of duplication, so that it's more useful early-upgrade"
+                },
+                {
+                    "type": "point",
+                    "label": "If you spawn without a username, the game generates one for you, e.g. unnamed6851"
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.2.1",
+            "open": false,
+            "color": "blue",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.01.18 at 14:15 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "The text box for usernames is much better now."
+                },
+                {
+                    "type": "point",
+                    "label": "Fixed a small flickering of Camera positions when the loading screen finishes."
+                },
+                {
+                    "type": "point",
+                    "label": "You now press enter to spawn/respawn, instead of space"
+                },
+                {
+                    "type": "point",
+                    "label": "All sprites now say \"enter\" instead of \"space\" to spawn"
+                },
+                {
+                    "type": "point",
+                    "label": "You can no longer spawn while inside a text box."
+                },
+                {
+                    "type": "point",
+                    "label": "The menu camera now smoothly comes to a stop before moving to a new target position."
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.2.0",
+            "open": false,
+            "color": "blue",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.01.17 at 10:52 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "Coded an alternative for duplication: Instead of actually duplicating the rock, it acts like a duplicated one, but returns to normal after it stops moving."
+                },
+                {
+                    "type": "point",
+                    "label": "Added a health bar"
+                },
+                {
+                    "type": "point",
+                    "label": "Reordered the HP bar scripts so that it won't seperate when moving"
+                },
+                {
+                    "type": "text",
+                    "label": "Note to self: Do this for bostar.io too",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "When the server closes, the rocks slowly dissolve until they're all gone."
+                },
+                {
+                    "type": "point",
+                    "label": "You can now hold \"I\" to open the Info Menu"
+                },
+                {
+                    "type": "point",
+                    "label": "Added **Mega Boulders:** they are much bigger and stronger, and reward much more XP"
+                },
+                {
+                    "type": "point",
+                    "label": "You can now type a custom username!"
+                },
+                {
+                    "type": "point",
+                    "label": "The camera now slowly moves around the map in the menu."
+                },
+                {
+                    "type": "point",
+                    "label": "Bug fixes"
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.1.4",
+            "open": false,
+            "color": "blue",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.01.17 at 08:17 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "Rocks now damage boulders"
+                },
+                {
+                    "type": "point",
+                    "label": "This means, I fully coded an additional stat: Rock Damage (9/10 stats now complete)"
+                },
+                {
+                    "type": "point",
+                    "label": "Fixed the annoying bug where rocks stopped moving (and reset scripts) when stepping."
+                },
+                {
+                    "type": "point",
+                    "label": "Boulders now give varying XP and have varying HP depending on its size"
+                },
+                {
+                    "type": "text",
+                    "label": "This update actually happened yesterday, but then I went offline for a bit because, fuck life. Fuck death. Fuck everything. Why do people die? And just when I was about to say thank you for supporting me, after I would release this game. If only she lived a few days longer... I would have had the chance. But no. Of course not. Fuck life. Fuck death. Fuck everything.",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "text",
+                    "label": "...",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "text",
+                    "label": "I'm reading this on 30.11.2026 at 17:51 and yeah basically Argon775, the owner of a Minecraft SMP I was co-hosting (which was called Terraforming Mars (play.survivalmars.net), died suddenly, and the community totally fell apart after that (despite best efforts to revive it). Rest in peace, Judith Schüler. \"Mars forever!\" <3",
+                    "opacity": 0.5,
+                    "size": 15
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.1.3",
+            "open": false,
+            "color": "blue",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.01.15 at 21:25 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "Made the grid sprite larger (for high FOV builds"
+                },
+                {
+                    "type": "point",
+                    "label": "The grid placement is now more accurate (to the decimal)"
+                },
+                {
+                    "type": "point",
+                    "label": "Revised the Menu screen, where you can see a small section of the map before you spawn"
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.1.2",
+            "open": false,
+            "color": "blue",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.01.14 at 20:57 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "text",
+                    "label": "Did I do enough for a v1.2.0?",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "Fully coded an additional stat: Active Regen (8/10 stats now complete)"
+                },
+                {
+                    "type": "point",
+                    "label": "Rocks now regenerate your health when stepping on them, based on the Active Regen stat"
+                },
+                {
+                    "type": "point",
+                    "label": "Extended the levelling system up to 60 levels and 55 upgrade points"
+                },
+                {
+                    "type": "point",
+                    "label": "Added a loading menu"
+                },
+                {
+                    "type": "point",
+                    "label": "Added a death screen"
+                },
+                {
+                    "type": "point",
+                    "label": "XP gain from stepping on rocks now gradually increase depending on your level, so that it's still a decent amount at higher levels"
+                },
+                {
+                    "type": "point",
+                    "label": "Testing a (very) basic rock-break animation"
+                },
+                {
+                    "type": "point",
+                    "label": "The player now always spawns next to a rock"
+                },
+                {
+                    "type": "point",
+                    "label": "Added a message (announcement) system"
+                },
+                {
+                    "type": "point",
+                    "label": "When you join the game, a message appears, saying: \"Make sure to always step on a rock\""
+                },
+                {
+                    "type": "point",
+                    "label": "As a temporary solution for the script-ending bug for rocks, they lose HP as soon as they are hit, instead of after it stops moving"
+                },
+                {
+                    "type": "point",
+                    "label": "Minor Bug fixes"
+                },
+                {
+                    "type": "text",
+                    "label": "I tried to add duplication but it's so buggy fsr 😭 So no duplication yet.",
+                    "opacity": 0.5,
+                    "size": 15
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.1.1",
+            "open": false,
+            "color": "blue",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.01.13 at 20:52 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "Fully coded an additional 2 stats: Kick Speed and Kick Accuracy (7/10 stats now complete)"
+                },
+                {
+                    "type": "point",
+                    "label": "Revamped the entire levelling system, up to level 50 and 50 upgrade points"
+                },
+                {
+                    "type": "point",
+                    "label": "You can now hold \"**A**\" to stop moving, so you can aim properly with the mouse"
+                },
+                {
+                    "type": "point",
+                    "label": "Balancing tweaks"
+                },
+                {
+                    "type": "text",
+                    "label": "Different builds will be an interesting theme: There could be \"sniper\" builds with large FOV, Kick Accuracy and Kick Speed, \"chaser\" builds with large Step Speed, Step Reach, Health and Duplication, \"tank\" builds with large Health, and both Regen stats, \"power\" builds with large Kick Damage and Duplication, etc etc... You have the freedom to choose any build you want!",
+                    "opacity": 0.5,
+                    "size": 15
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.1.0",
+            "open": false,
+            "color": "blue",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.01.12 at 12:19 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "Added XP, Levels, and 10 Upgradable Stats."
+                },
+                {
+                    "type": "point",
+                    "label": "These stats are currently fully coded: Active Regen, FOV, Max HP, Step Reach, Step Speed (5/10)"
+                },
+                {
+                    "type": "point",
+                    "label": "The M key shows the upgrade menu when held down."
+                },
+                {
+                    "type": "point",
+                    "label": "Added a camera shake effect that plays whenever you take damage (When you fail to step on a rock, and when you die). The effect gets stronger the more times you do it in a row."
+                },
+                {
+                    "type": "point",
+                    "label": "The player model now has a \"leg\" connecting the 2 \"feet\" together."
+                },
+                {
+                    "type": "point",
+                    "label": "Imported some vital code from Bostar.io"
+                },
+                {
+                    "type": "point",
+                    "label": "Changed the formula for passive regen (Now heals a percentage of your max health)"
+                },
+                {
+                    "type": "point",
+                    "label": "You now gain XP from stepping on rocks."
+                },
+                {
+                    "type": "point",
+                    "label": "Changed the rock respawning script order, to fix a bug where rocks can spawn outside the map if the map size changes."
+                },
+                {
+                    "type": "text",
+                    "label": "Note to self: Do this for Bostar.io too",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "Other bug fixes."
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.0.3",
+            "open": false,
+            "color": "blue",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2025.01.11 at 19:40 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "Rocks now lose health outside the border."
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.0.2",
+            "open": false,
+            "color": "blue",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2024.12.15 at 21:00 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "Made rocks **kickable!**"
+                },
+                {
+                    "type": "point",
+                    "label": "Made rocks take damage and eventually break every time it gets kicked."
+                },
+                {
+                    "type": "point",
+                    "label": "Many bug fixes."
+                },
+                {
+                    "type": "point",
+                    "label": "Found a terrible bug where rocks stopped moving (and reset scripts) when the player steps! :("
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.0.1",
+            "open": false,
+            "color": "blue",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2024.12.15 at 21:00 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "text",
+                    "label": "Time is estimated",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "A LOT of bug fixes, movement additions, and a lot of core stuff."
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v1.0.0",
+            "open": false,
+            "color": "blue",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2024.11.16 at 21:00 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "text",
+                    "label": "Date is extremely estimted",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "point",
+                    "label": "Simple, buggy, prototype. Had non-functional rocks and boulders, and very buggy movement."
+                }
+            ]
         }
     ]
 }

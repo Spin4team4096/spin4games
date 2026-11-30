@@ -8,6 +8,8 @@
 - per-game config.js (paths, sounds, tips, fov)
 - tips.json
 - debug panel from data + settings show/hide
+- parseMarkdown(): disable markdown parsing inside backtick/monospace spans (inline code must stay literal)
+- changelog images: image nodes in the renderer + changelog updater support (URLs/local assets, alt text)
 - gamemode list from server configs
 - drawRect() rounded corners
 - shared mobile/gamepad controls

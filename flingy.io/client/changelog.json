@@ -3,8 +3,68 @@
     "children": [
         {
             "type": "section",
-            "label": "v2.0.0",
+            "label": "v2.1.0",
             "open": true,
+            "color": "red",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.11.30 at 17:31 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "text",
+                    "label": "Flingy.io is out of beta, tho it's still WIP"
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Renamed `LeftMouseDown` to `Flinging` since keybinds exist now"
+                        }
+                    ]
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "You can use `space` to fling if you prefer."
+                        },
+                        {
+                            "type": "point",
+                            "label": "To hide (the nonexistent) death screen, use `H`"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Fixed a permanent crash when loading from v1"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Default resolution is now 0.75x"
+                        },
+                        {
+                            "type": "point",
+                            "label": "Status messages get cached, so reloading no longer makes the status empty for a split second."
+                        },
+                        {
+                            "type": "point",
+                            "label": "Both games now load from the `shared/` folder, which contains reused code. This is mostly complete, though there is still some repeated code across [cobbled.io](https://cobbled.io) and [flingy.io](https://flingy.io) that can be combined."
+                        },
+                        {
+                            "type": "point",
+                            "label": "Added a keybinds system (though there is no way to change them in settings yet)"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "label": "v2.0.0",
+            "open": false,
             "color": "red",
             "children": [
                 {
