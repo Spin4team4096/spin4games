@@ -18,6 +18,10 @@
                     "label": "No server exists yet."
                 },
                 {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
                     "type": "client",
                     "children": [
                         {
@@ -65,6 +69,10 @@
                             "label": "Nerfed how much Max Health affects regen (+20 --> +10)"
                         }
                     ]
+                },
+                {
+                    "type": "text",
+                    "label": "ㅤ"
                 },
                 {
                     "type": "client",
@@ -132,6 +140,10 @@
                     "label": "HOW AM I CODING SO MUCH IN SO LITTLE TIME"
                 },
                 {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
                     "type": "server",
                     "children": [
                         {
@@ -161,6 +173,10 @@
                     ]
                 },
                 {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
                     "type": "client",
                     "children": [
                         {
@@ -188,6 +204,10 @@
                         {
                             "type": "point",
                             "label": "Bug fix with `TOO HOT` achievement getting earned when you actually drowned lol"
+                        },
+                        {
+                            "type": "text",
+                            "label": "ㅤ"
                         },
                         {
                             "type": "text",
@@ -281,6 +301,10 @@
                             "label": "Loads of bug fixes"
                         }
                     ]
+                },
+                {
+                    "type": "text",
+                    "label": "ㅤ"
                 },
                 {
                     "type": "client",
@@ -482,6 +506,10 @@
                     ]
                 },
                 {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
                     "type": "client",
                     "children": [
                         {
@@ -532,6 +560,10 @@
                             "label": "Can now record the game state to a file"
                         }
                     ]
+                },
+                {
+                    "type": "text",
+                    "label": "ㅤ"
                 },
                 {
                     "type": "client",
@@ -592,6 +624,10 @@
                     ]
                 },
                 {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
                     "type": "client",
                     "children": [
                         {
@@ -644,6 +680,10 @@
                             "label": "Updated firebase structure"
                         }
                     ]
+                },
+                {
+                    "type": "text",
+                    "label": "ㅤ"
                 },
                 {
                     "type": "client",
@@ -699,6 +739,10 @@
                     "label": "I'M BACK"
                 },
                 {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
                     "type": "server",
                     "children": [
                         {
@@ -716,6 +760,10 @@
                             "label": "When the server closes, the entire map becomes the border (increased damage from misses)"
                         }
                     ]
+                },
+                {
+                    "type": "text",
+                    "label": "ㅤ"
                 },
                 {
                     "type": "client",
@@ -776,6 +824,10 @@
                             "size": 15
                         }
                     ]
+                },
+                {
+                    "type": "text",
+                    "label": "ㅤ"
                 },
                 {
                     "type": "client",
@@ -844,6 +896,10 @@
                     ]
                 },
                 {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
                     "type": "client",
                     "children": [
                         {
@@ -888,6 +944,10 @@
                             ]
                         }
                     ]
+                },
+                {
+                    "type": "text",
+                    "label": "ㅤ"
                 },
                 {
                     "type": "client",
@@ -954,6 +1014,10 @@
                     ]
                 },
                 {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
                     "type": "client",
                     "children": [
                         {
@@ -1008,6 +1072,10 @@
                             "size": 15
                         }
                     ]
+                },
+                {
+                    "type": "text",
+                    "label": "ㅤ"
                 },
                 {
                     "type": "client",
@@ -1082,6 +1150,10 @@
                     ]
                 },
                 {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
                     "type": "client",
                     "children": [
                         {
@@ -1132,6 +1204,10 @@
                             ]
                         }
                     ]
+                },
+                {
+                    "type": "text",
+                    "label": "ㅤ"
                 },
                 {
                     "type": "client",
@@ -1212,6 +1288,10 @@
                     ]
                 },
                 {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
                     "type": "client",
                     "children": [
                         {
@@ -1268,6 +1348,10 @@
                     ]
                 },
                 {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
                     "type": "client",
                     "children": [
                         {
@@ -1314,6 +1398,10 @@
                             "label": "Altered achievement encoding a little"
                         }
                     ]
+                },
+                {
+                    "type": "text",
+                    "label": "ㅤ"
                 },
                 {
                     "type": "client",
@@ -1370,6 +1458,10 @@
                             "label": "Fixed a LOT of bugs with encoding achievements 😭"
                         }
                     ]
+                },
+                {
+                    "type": "text",
+                    "label": "ㅤ"
                 },
                 {
                     "type": "client",
@@ -1430,6 +1522,10 @@
                     ]
                 },
                 {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
                     "type": "client",
                     "children": [
                         {
@@ -1472,6 +1568,10 @@
                             "label": "||*secret entity added*||"
                         }
                     ]
+                },
+                {
+                    "type": "text",
+                    "label": "ㅤ"
                 },
                 {
                     "type": "client",
@@ -1614,6 +1714,10 @@
                     ]
                 },
                 {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
                     "type": "client",
                     "children": [
                         {
@@ -1680,6 +1784,10 @@
                             ]
                         }
                     ]
+                },
+                {
+                    "type": "text",
+                    "label": "ㅤ"
                 },
                 {
                     "type": "client",
@@ -1781,6 +1889,10 @@
                     "label": "I'm back at it guys"
                 },
                 {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
                     "type": "server",
                     "children": [
                         {
@@ -1812,6 +1924,10 @@
                             "label": "Now tells the client when they missed a rock"
                         }
                     ]
+                },
+                {
+                    "type": "text",
+                    "label": "ㅤ"
                 },
                 {
                     "type": "client",
@@ -1904,6 +2020,10 @@
                     ]
                 },
                 {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
                     "type": "client",
                     "children": [
                         {
@@ -1940,6 +2060,10 @@
                             ]
                         }
                     ]
+                },
+                {
+                    "type": "text",
+                    "label": "ㅤ"
                 },
                 {
                     "type": "client",
@@ -2002,6 +2126,10 @@
                     ]
                 },
                 {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
                     "type": "client",
                     "children": [
                         {
@@ -2053,6 +2181,10 @@
                     "label": "The launch (v2.0.0) was buggy (sadly), but `@galadeus` (thanks a lot! :D) helped find some of the major issues yesterday, and now they are (hopefully) fixed."
                 },
                 {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
                     "type": "server",
                     "children": [
                         {
@@ -2096,6 +2228,10 @@
                             ]
                         }
                     ]
+                },
+                {
+                    "type": "text",
+                    "label": "ㅤ"
                 },
                 {
                     "type": "client",
