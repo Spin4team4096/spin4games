@@ -282,7 +282,7 @@ func main() {
 						}
 						diff = p.SpinTarget - p.Direction
 
-						// change 2.0 to make it snappier
+						// 2.0 is what makes it snappier early on
 						gain := 0.03 * (1 - math.Pow(0.9, 2.0)) / (1 - 0.9)
 						damping := math.Pow(0.9, 2.0*dt)
 						brake := 1 + math.Sqrt(p.FlailRadius*2)/10
@@ -292,21 +292,21 @@ func main() {
 						p.Direction += p.AngularVelocity * dt
 					} else {
 						p.AngularVelocity = 0
-						p.Direction = directionTo(p.WorldMouseX, p.WorldMouseY, p.X, p.Y)
+						p.Direction = raw
 						p.SpinTarget, p.LastTarget = raw, raw
 					}
 
 					sin, cos := math.Sincos(degToRad(p.Direction))
 
 					// fling
-					if p.FlailConnected && p.LeftMouseDown && !p.FlingUsed && (lobby.State != 1) {
+					if p.FlailConnected && p.Flinging && !p.FlingUsed && (lobby.State != 1) {
 						p.FlailConnected = false
 						p.SpeedX += -cos * (7.5 + p.FlailRadius*0.15)
 						p.SpeedY += -sin * (7.5 + p.FlailRadius*0.15)
 						p.FlingUsed = true
 						p.Immune = false
 					}
-					if !p.LeftMouseDown {
+					if !p.Flinging {
 						p.FlingUsed = false
 					}
 

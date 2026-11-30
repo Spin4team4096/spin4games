@@ -58,16 +58,16 @@
         <div id="notifications"></div>
         <div id="leaderboard"></div>
     </div>
-    <div id="settings-panel" class="panel"></div>
-    <div id="changelog-panel" class="panel"></div>
+    <div id="settings-panel" class="panel" data-scrollable></div>
+    <div id="changelog-panel" class="panel" data-scrollable></div>
     <script src="shared/core/math.js"></script>
     <script src="shared/core/colors.js"></script>
     <script src="shared/core/draw.js"></script>
     <script src="shared/core/storage.js"></script>
+    <script src="shared/core/input.js"></script>
     <script src="shared/io-game/sound.js"></script>
     <script src="shared/io-game/firebase.js"></script>
     <script src="shared/io-game/ui.js"></script>
-    <script src="shared/core/input.js"></script>
     <script>
 
         if (window.location.hostname == 'cobbled.io' || window.location.hostname == 'beta.cobbled.io') {
@@ -106,8 +106,9 @@
         }
 
         addEventListener('keydown', e => {
-            if (settings.keybinds.toggleSettings.includes(e.key.toLowerCase()) && !e.repeat) toggleSettings()
-            if (settings.keybinds.toggleChangelog.includes(e.key.toLowerCase()) && !e.repeat) toggleChangelog()
+            if (e.target.matches?.('input, textarea, select') || e.target.isContentEditable) return
+            if (isBindPressed(keybinds.toggleSettings) && !e.repeat) toggleSettings()
+            if (isBindPressed(keybinds.toggleChangelog) && !e.repeat) toggleChangelog()
             if (settingsPage != 0) {
                 if (e.key == '0' && !e.repeat) {
                     settingsPage = 1
@@ -130,11 +131,11 @@
                     playSound('bwooop', 1, randomFloat(0.9,1.1))
                 }
             }
-            if (settings.keybinds.showPerformance.includes(e.key.toLowerCase()) && !e.repeat && settings.showPerformanceActivation == 'toggle') performanceOpen = !performanceOpen
-            if (settings.keybinds.showDebug.includes(e.key.toLowerCase()) && !e.repeat && settings.showDebugActivation == 'toggle') debugOpen = !debugOpen
-            if (settings.keybinds.renderDebug.includes(e.key.toLowerCase()) && !e.repeat && settings.renderDebugActivation == 'toggle') renderDebugOpen = !renderDebugOpen
-            if (settings.keybinds.toggleLeaderboard.includes(e.key.toLowerCase()) && !e.repeat) settings.showLeaderboard = !settings.showLeaderboard
-            if (settings.keybinds.toggleMinimap.includes(e.key.toLowerCase()) && !e.repeat) settings.showMinimap = !settings.showMinimap
+            if (isBindPressed(keybinds.showPerformance) && !e.repeat && settings.showPerformanceActivation == 'toggle') performanceOpen = !performanceOpen
+            if (isBindPressed(keybinds.showDebug) && !e.repeat && settings.showDebugActivation == 'toggle') debugOpen = !debugOpen
+            if (isBindPressed(keybinds.renderDebug) && !e.repeat && settings.renderDebugActivation == 'toggle') renderDebugOpen = !renderDebugOpen
+            if (isBindPressed(keybinds.toggleLeaderboard) && !e.repeat) settings.showLeaderboard = !settings.showLeaderboard
+            if (isBindPressed(keybinds.toggleMinimap) && !e.repeat) settings.showMinimap = !settings.showMinimap
         })
 
         // Specific Functions
@@ -309,15 +310,6 @@
             player: [],
             // and more cuz lobby is kinda unique
         }
-        tips = [
-            "***DRINK WATER***",
-            "This menu background is very temporary lol",
-            "Press **F/I/O** to show fps/ping or debug",
-            "I am *super* proud of this UI :D",
-            "This game was **NOT** vibe-coded.",
-            "You can press **esc/tab** to open the left sidebar panels!",
-            "You can use numbers like **0/1/2/3** to navigate settings."
-        ]
         settings = {
             uiScale: 1,
             volume: 1,
@@ -331,15 +323,20 @@
             showPerformanceActivation: 'toggle',
             showDebugActivation: 'toggle',
             renderDebugActivation: 'toggle',
-            keybinds: {
-                showPerformance: ['f'],
-                showDebug: ['i'],
-                renderDebug: ['o'],
-                toggleSettings: ['escape'],
-                toggleChangelog: ['tab'],
-                toggleLeaderboard: ['p'],
-                toggleMinimap: ['m'],
-            }
+        }
+        keybinds = {
+            showPerformance: ['f'],
+            showDebug: ['i'],
+            renderDebug: ['o'],
+            toggleSettings: ['escape'],
+            toggleChangelog: ['tab'],
+            toggleLeaderboard: ['p'],
+            toggleMinimap: ['m'],
+            spectate: ['h'],
+            spectateUp: ['w'],
+            spectateLeft: ['a'],
+            spectateDown: ['s'],
+            spectateRight: ['d'],
         }
         playerSlot = -1
         playerColor = 'red'
@@ -375,7 +372,7 @@
             requestAnimationFrame(frame)
             let frameStart = performance.now()
 
-            let dt = Math.min((now-lastFrame)/1000*30, 1.5)
+            dt = Math.min((now-lastFrame)/1000*30, 1.5)
             lastFrame = now
 
             // interpolate
@@ -389,136 +386,7 @@
 
             // render html // render ui
 
-            remainingColors = playerColors.filter(c => !unlockedColors.includes(c))
-            colorPrice = unlockedColors.length-3
-
-            ui.menu.shop.buyColor.classList.toggle('poor', coins < colorPrice)
-            ui.menu.shop.buyColor.classList.toggle('rich', coins >= colorPrice && remainingColors.length != 0)
-            ui.menu.shop.buyColor.classList.toggle('maxed', remainingColors.length == 0)
-            ui.menu.shop.coins.textContent = `Coins: ${coins}🪙`
-            
-            // menu // button animations
-            switch (animations.colorButton.type) {
-                case 0: {
-                    ui.menu.shop.buyColor.textContent = `Buy Color: ${colorPrice}🪙`
-                    ui.menu.shop.buyColor.style.setProperty('--c', `var(--${remainingColors[Math.floor(Date.now()/1000)%remainingColors.length]})`)
-                    ui.menu.shop.buyColor.style.setProperty('--c-outline', `var(--${remainingColors[Math.floor(Date.now()/1000)%remainingColors.length]}-outline)`)
-                } break
-                case 1: {
-                    ui.menu.shop.buyColor.textContent = `Spinning...`
-                    switch (animations.colorButton.state) {
-                        case 1: {
-                            animations.colorButton.time += dt/settings.spinTime
-                            if (animations.colorButton.time >= 15) {
-                                animations.colorButton.state = 2
-                            }
-                            animations.colorButton.speed += animations.colorButton.acceleration*dt/settings.spinTime
-                            animations.colorButton.speed *= Math.pow(0.98, dt/settings.spinTime)
-                            animations.colorButton.angle += animations.colorButton.speed*dt/settings.spinTime
-                        } break
-                        case 2: {
-                            let threshold = 0.25
-                            animations.colorButton.speed *= Math.pow(0.98, dt/settings.spinTime)
-                            animations.colorButton.angle += animations.colorButton.speed*dt/settings.spinTime
-                            if (animations.colorButton.speed < threshold) {
-                                animations.colorButton.type = 2
-                                animations.colorButton.from = animations.colorButton.angle
-                                animations.colorButton.to = Math.round(animations.colorButton.angle/90)*90
-                                animations.colorButton.progress = 0
-                                animations.colorButton.speed = 0
-                                playerColor = remainingColors[animations.colorButton.result]
-                                unlockedColors.push(playerColor)
-                                unlockedColors.sort((a, b) => playerColors.indexOf(a)-playerColors.indexOf(b))
-                                playSound('bonus')
-                            }
-                        } break
-                    }
-
-                    let crossing = Math.floor(animations.colorButton.angle/90)
-                    if (crossing > animations.colorButton.lastCrossing) {
-                        if (remainingColors.length > 1) {
-                            let oldResult = animations.colorButton.result
-                            animations.colorButton.result = randomInt(0,remainingColors.length-2)
-                            if (animations.colorButton.result >= oldResult) animations.colorButton.result++
-                        }
-                        animations.colorButton.lastCrossing = crossing
-                        playSound('bwooop', 1, randomFloat(0.9,1.1))
-                    }
-
-                    ui.menu.menuControls.colorButton.style.setProperty('--angle', animations.colorButton.angle + 'deg')
-                    ui.menu.menuControls.colorButton.style.setProperty('--c', `var(--${remainingColors[animations.colorButton.result]})`)
-                    ui.menu.menuControls.colorButton.style.setProperty('--c-outline', `var(--${remainingColors[animations.colorButton.result]}-outline)`)
-                    ui.menu.shop.buyColor.style.setProperty('--c', `var(--${remainingColors[animations.colorButton.result]})`)
-                    ui.menu.shop.buyColor.style.setProperty('--c-outline', `var(--${remainingColors[animations.colorButton.result]}-outline)`)
-
-                } break
-                case 2: {
-                    if (animations.colorButton.progress < 1) {
-                        animations.colorButton.progress = Math.min(animations.colorButton.progress+dt/(7.5*settings.animationTime), 1)
-                        animations.colorButton.angle = animations.colorButton.from+(animations.colorButton.to-animations.colorButton.from)*animations.colorButton.progress*animations.colorButton.progress*(3-2*animations.colorButton.progress)
-                        ui.menu.menuControls.colorButton.style.setProperty('--angle', animations.colorButton.angle + 'deg')
-                        if (animations.colorButton.progress >= 1) {animations.colorButton.angle = animations.colorButton.from = animations.colorButton.to = animations.colorButton.type = 0}
-                    }
-                } break
-            }
-
-            switch (animations.playButton.type) {
-                case 1: {
-                    switch (animations.playButton.state) {
-                        case 1: {
-                            animations.playButton.time += dt
-                            if (animations.playButton.time >= 3*30 && playerSlot == -1) {
-                                animations.playButton.result = 2
-                                invalidServers[lobby.id] = true
-                                ui.menu.message.textContent = `failed to connect to ${lobby.id}`
-                                animations.playButton.state = 2
-                                playSound('negativeaction2')
-                                ws.close()
-                            }
-                            animations.playButton.speed += 3.58*dt/settings.spinTime
-                            animations.playButton.speed *= Math.pow(0.905, dt/settings.spinTime)
-                            animations.playButton.angle += animations.playButton.speed*dt/settings.spinTime
-                        } break
-                        case 2: {
-                            let threshold = 0.1
-                            animations.playButton.speed *= (Math.round((animations.playButton.angle+animations.playButton.speed*9.526)/90)*90-animations.playButton.angle)/(Math.round((animations.playButton.angle+animations.playButton.speed*9.526)/90)*90-animations.playButton.angle+(animations.playButton.speed-threshold)*dt/settings.spinTime)
-                            animations.playButton.angle += animations.playButton.speed*dt/settings.spinTime
-                            if (animations.playButton.speed < threshold) {
-                                animations.playButton.type = 0
-                                animations.playButton.state = 0
-                                animations.playButton.angle = 0
-                                animations.playButton.speed = 0
-                                if (animations.playButton.result == 1) {animations.playButton.result = 0}
-                            }
-                        } break
-                    }
-                    ui.menu.menuControls.playButton.style.setProperty('--angle', animations.playButton.angle + 'deg')
-                } break
-            }
-            ui.menu.menuControls.playButton.classList.toggle('waiting', animations.playButton.result === 3)
-            ui.menu.menuControls.playButton.classList.toggle('retry', animations.playButton.result === 2)
-            ui.menu.menuControls.playButton.classList.toggle('finished', animations.playButton.result === 1)
-
-            if (animations.settingsButton.progress < 1) {
-                animations.settingsButton.progress = Math.min(animations.settingsButton.progress+dt/(7.5*settings.animationTime), 1)
-                animations.settingsButton.angle = (3-2*animations.settingsButton.type)*90*animations.settingsButton.progress*animations.settingsButton.progress*(3-2*animations.settingsButton.progress)
-                ui.menu.bottomRow.settingsButton.style.setProperty('--angle', animations.settingsButton.angle + 'deg')
-                if (animations.settingsButton.progress >= 1) {animations.settingsButton.angle = 0}
-            }
-            if (animations.changelogButton.progress < 1) {
-                animations.changelogButton.progress = Math.min(animations.changelogButton.progress+dt/(7.5*settings.animationTime), 1)
-                animations.changelogButton.angle = (3-2*animations.changelogButton.type)*90*animations.changelogButton.progress*animations.changelogButton.progress*(3-2*animations.changelogButton.progress)
-                ui.menu.bottomRow.changelogButton.style.setProperty('--angle', animations.changelogButton.angle + 'deg')
-                if (animations.changelogButton.progress >= 1) {animations.changelogButton.angle = 0}
-            }
-            if (animations.discordButton.progress < 1) {
-                animations.discordButton.progress = Math.min(animations.discordButton.progress+dt/(7.5*settings.animationTime), 1)
-                animations.discordButton.angle = 180*animations.discordButton.progress*animations.discordButton.progress*(3-2*animations.discordButton.progress)
-                ui.menu.bottomRow.discordButton.style.setProperty('--angle', animations.discordButton.angle + 'deg')
-                if (animations.discordButton.progress >= 1) {animations.discordButton.angle = 0}
-            }
-
-            // HUD html
+            updateUiAnimations(dt)
 
             // Scenes
 
@@ -531,6 +399,33 @@
                 // scene calc
 
                 // camera
+                if (scene == 0) {
+                    cameraX = 0
+                    cameraY = 0
+                    cameraTargetX = cameraX
+                    cameraTargetY = cameraY
+                } else if (scene == 1) {
+                    cameraX = lobby.player[playerSlot].x[0] // use `otherFoot` here later
+                    cameraY = lobby.player[playerSlot].y[0]
+                    cameraTargetX = cameraX
+                    cameraTargetY = cameraY
+                    deathScreenOpacity = 0
+                } else if (scene == 2) {
+                    if (isBindPressed(keybinds.spectateUp) || isBindPressed(keybinds.spectateLeft) || isBindPressed(keybinds.spectateDown) || isBindPressed(keybinds.spectateRight) || isBindPressed(keybinds.spectate)) {
+                        deathScreenOpacity -= 0.03
+                    } else {
+                        deathScreenOpacity += 0.02
+                    }
+                    deathScreenOpacity = clamp(deathScreenOpacity, -1, 1)
+
+                    if (isBindPressed(keybinds.spectateUp)) cameraTargetY -= 5
+                    if (isBindPressed(keybinds.spectateDown)) cameraTargetY += 5
+                    if (isBindPressed(keybinds.spectateLeft)) cameraTargetX -= 5
+                    if (isBindPressed(keybinds.spectateRight)) cameraTargetX += 5
+
+                    cameraX += (cameraTargetX-cameraX)/5
+                    cameraY += (cameraTargetY-cameraY)/5
+                }
                 
                 // input
                 worldMouseX = (mouseX/scale)+cameraX
@@ -585,10 +480,10 @@
                 }
 
                 // Debug
-                if (settings.showDebugActivation == 'toggle' ? debugOpen : isKeyPressed('i')) {
+                if (settings.showDebugActivation == 'toggle' ? debugOpen : isBindPressed(keybinds.showDebug)) {
                     ui.hud.leaveButton.style.visibility = 'hidden'
                     drawText(
-`=== PERFORMANCE === (I to close)
+`=== PERFORMANCE === (${formatBinds(keybinds.showDebug)} to close)
 FPS: ${fpsAvg.toFixed(1)} avg (${fpsLast.toFixed(1)} last)
 MSPF: ${mspfAvg.toFixed(1)} avg (${mspfLast.toFixed(1)} last)
 Server TPS: ${lobby.tps.toFixed(1)}
@@ -613,10 +508,10 @@ Camera: (${Math.round(cameraX)}, ${Math.round(cameraY)})
 Server Count: ${Object.keys(servers || {}).length}
 Invalid Servers: ${JSON.stringify(invalidServers)}
 `, -screenSizeX/2+4+gap, -screenSizeY/2+4+gap, clamp(4/settings.resolutionScale, 8, 12), '#000000', '#ffffff', 1, 0, 'left', 'down')
-                } else if (settings.showPerformanceActivation == 'toggle' ? performanceOpen : isKeyPressed('f')) {
+                } else if (settings.showPerformanceActivation == 'toggle' ? performanceOpen : isBindPressed(keybinds.showPerformance)) {
                     ui.hud.leaveButton.style.visibility = 'hidden'
                     drawText(
-`=== SHORTENED === (F to close)
+`=== SHORTENED === (${formatBinds(keybinds.showPerformance)} to close)
 FPS: ${fpsAvg.toFixed(1)} avg (${fpsLast.toFixed(1)} last)
 MSPF: ${mspfAvg.toFixed(1)} avg (${mspfLast.toFixed(1)} last)
 Res: ${canvas.width}x${canvas.height} (${settings.resolutionScale}x)
@@ -624,7 +519,7 @@ Ping: #ms avg (#ms last). For now, you get:
 Packet Timing: last: ${prev ? `${(curr.timestamp-prev.timestamp).toFixed(1)}` : `n/a`}ms, current: ${prev ? (performance.now()-curr.timestamp).toFixed(1) : 'n/a'}ms
 `, -screenSizeX/2+4+gap, -screenSizeY/2+4+gap, clamp(4/settings.resolutionScale, 8, 32), '#000000', '#ffffff', 1, 0, 'left', 'down')
                 } else {ui.hud.leaveButton.style.visibility = 'visible'}
-                if (settings.renderDebugActivation == 'toggle' ? renderDebugOpen : isKeyPressed('o')) {
+                if (settings.renderDebugActivation == 'toggle' ? renderDebugOpen : isBindPressed(keybinds.renderDebug)) {
                     for (let i = 0; i < playerColors.length; i++) {
                         let size = 30
                         drawRect(((i-(playerColors.length-1)/2)*size)-size/2, -screenSizeY/2+size/2, size, size, colors.fill[playerColors[i]], colors.outline[playerColors[i]], 2)
@@ -633,21 +528,8 @@ Packet Timing: last: ${prev ? `${(curr.timestamp-prev.timestamp).toFixed(1)}` : 
                 }
                 
             }
-            
-            menuBgX += (-mouseX*0.03-menuBgX)*(1-Math.pow(0.64,dt))
-            menuBgY += (-mouseY*0.03-menuBgY)*(1-Math.pow(0.64,dt))
-            if (menuBgImg.complete && menuBgImg.naturalWidth) {
-                let ratio = menuBgImg.width/menuBgImg.height
-                let dw = Math.max(canvas.width, canvas.height*ratio)*1.1/scale
-                let dh = dw/ratio
-                animations.bgImage.opacity += ((scene == 0 ? 1 : 0)*2-1)*(dt/(15*settings.animationTime))
-                animations.bgImage.opacity = clamp(animations.bgImage.opacity, 0, 1)
-                if (animations.bgImage.opacity != 0) {
-                    ctx.globalAlpha = animations.bgImage.opacity
-                    ctx.drawImage(menuBgImg, -dw/2+menuBgX/scale, -dh/2+menuBgY/scale, dw, dh)
-                    ctx.globalAlpha = 1
-                }
-            }
+
+            updateMenuBg(dt)
 
             // fps // performance
             fpsFrames++
@@ -691,7 +573,7 @@ Packet Timing: last: ${prev ? `${(curr.timestamp-prev.timestamp).toFixed(1)}` : 
                 coins = Number(getStoredKey('cobbled_v4_coins')) || 0
 
                 try {Object.assign(settings, JSON.parse(getStoredKey('cobbled_v4_settings') || '{}'))} catch {}
-                loadSettings()
+                try {Object.assign(keybinds, JSON.parse(getStoredKey('cobbled_v4_keybinds') || '{}'))} catch {}
             } else {
                 // truly new user
                 console.log(`creating new save data (${storageVersion})`)
@@ -704,44 +586,41 @@ Packet Timing: last: ${prev ? `${(curr.timestamp-prev.timestamp).toFixed(1)}` : 
             ui.menu.menuControls.colorButton.style.setProperty('--c', `var(--${playerColor})`)
             ui.menu.menuControls.colorButton.style.setProperty('--c-outline', `var(--${playerColor}-outline)`)
 
+            loadSettings()
+            buildTips()
+
             setInterval(() => {
                 setStoredKey('cobbled_v4_version', 'v4.0.0+')
                 setStoredKey('cobbled_v4_username', username)
                 setStoredKey('cobbled_v4_coins', coins.toString())
                 setStoredKey('cobbled_v4_playerColor', playerColor)
                 setStoredKey('cobbled_v4_unlockedColors', JSON.stringify(unlockedColors))
-                setStoredKey('cobbled_v4_settings', JSON.stringify(settings))
+                setStoredKey('cobbled_v4_keybinds', JSON.stringify(keybinds))
             }, 3000)
         }
 
         menuBgImg = new Image()
         menuBgImg.src = 'images/cobbled.io red-replaced v2.png'
 
-        changelogData = null
-        fetch('changelog.json', {cache: 'no-store'})
-            .then(r => r.json())
-            .then(d => {
-                changelogData = d
-                if (changelogData) console.log('loaded changelog data')
-                else console.log("couldn't load changelog data")
-            })
-            .catch(() => console.log("couldn't load changelog data"))
-
-        settingsData = null
-        fetch('settings.json', {cache: 'no-store'})
-            .then(r => r.json())
-            .then(d => {
-                settingsData = d
-                if (settingsData) console.log('loaded settings data')
-                else console.log("couldn't load settings data")
-            })
-            .catch(() => console.log("couldn't load settings data"))
+        loadPanelData()
 
         function loadSettings() {
             resize()
             masterGain.gain.value = settings.volume
             document.documentElement.style.setProperty('--transition', settings.animationTime)
             document.documentElement.style.setProperty('--image-rendering', settings.imageScaling)
+        }
+
+        function buildTips() {
+            tips = [
+                "***DRINK WATER***",
+                "This menu background is very temporary lol",
+                `Press **${formatBinds(keybinds.showPerformance)}/${formatBinds(keybinds.showDebug)}/${formatBinds(keybinds.renderDebug)}** to show fps/ping or debug`,
+                "I am *super* proud of this UI :D",
+                "This game was **NOT** vibe-coded.",
+                `You can press **${formatBinds(keybinds.toggleSettings)}/${formatBinds(keybinds.toggleChangelog)}** to open the left sidebar panels!`,
+                `You can use numbers like **0/1/2/3** to navigate settings.`,
+            ]
         }
 
         requestAnimationFrame(frame)

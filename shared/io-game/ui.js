@@ -200,6 +200,156 @@ addEventListener('pointerdown', e => {
     }
 })
 
+function updateUiAnimations(dt) {
+    remainingColors = playerColors.filter(c => !unlockedColors.includes(c))
+    colorPrice = unlockedColors.length-3
+
+    ui.menu.shop.buyColor.classList.toggle('poor', coins < colorPrice)
+    ui.menu.shop.buyColor.classList.toggle('rich', coins >= colorPrice && remainingColors.length != 0)
+    ui.menu.shop.buyColor.classList.toggle('maxed', remainingColors.length == 0)
+    ui.menu.shop.coins.textContent = `Flings: ${coins}🪙`
+    
+    // menu // button animations
+    switch (animations.colorButton.type) {
+        case 0: {
+            ui.menu.shop.buyColor.textContent = `Buy Color: ${colorPrice}🪙`
+            ui.menu.shop.buyColor.style.setProperty('--c', `var(--${remainingColors[Math.floor(Date.now()/1000)%remainingColors.length]})`)
+            ui.menu.shop.buyColor.style.setProperty('--c-outline', `var(--${remainingColors[Math.floor(Date.now()/1000)%remainingColors.length]}-outline)`)
+        } break
+        case 1: {
+            ui.menu.shop.buyColor.textContent = `Spinning...`
+            switch (animations.colorButton.state) {
+                case 1: {
+                    animations.colorButton.time += dt/settings.spinTime
+                    if (animations.colorButton.time >= 15) {
+                        animations.colorButton.state = 2
+                    }
+                    animations.colorButton.speed += animations.colorButton.acceleration*dt/settings.spinTime
+                    animations.colorButton.speed *= Math.pow(0.98, dt/settings.spinTime)
+                    animations.colorButton.angle += animations.colorButton.speed*dt/settings.spinTime
+                } break
+                case 2: {
+                    let threshold = 0.25
+                    animations.colorButton.speed *= Math.pow(0.98, dt/settings.spinTime)
+                    animations.colorButton.angle += animations.colorButton.speed*dt/settings.spinTime
+                    if (animations.colorButton.speed < threshold) {
+                        animations.colorButton.type = 2
+                        animations.colorButton.from = animations.colorButton.angle
+                        animations.colorButton.to = Math.round(animations.colorButton.angle/90)*90
+                        animations.colorButton.progress = 0
+                        animations.colorButton.speed = 0
+                        playerColor = remainingColors[animations.colorButton.result]
+                        unlockedColors.push(playerColor)
+                        unlockedColors.sort((a, b) => playerColors.indexOf(a)-playerColors.indexOf(b))
+                        playSound('bonus')
+                    }
+                } break
+            }
+
+            let crossing = Math.floor(animations.colorButton.angle/90)
+            if (crossing > animations.colorButton.lastCrossing) {
+                if (remainingColors.length > 1) {
+                    let oldResult = animations.colorButton.result
+                    animations.colorButton.result = randomInt(0,remainingColors.length-2)
+                    if (animations.colorButton.result >= oldResult) animations.colorButton.result++
+                }
+                animations.colorButton.lastCrossing = crossing
+                playSound('bwooop', 1, randomFloat(0.9,1.1))
+            }
+
+            ui.menu.menuControls.colorButton.style.setProperty('--angle', animations.colorButton.angle + 'deg')
+            ui.menu.menuControls.colorButton.style.setProperty('--c', `var(--${remainingColors[animations.colorButton.result]})`)
+            ui.menu.menuControls.colorButton.style.setProperty('--c-outline', `var(--${remainingColors[animations.colorButton.result]}-outline)`)
+            ui.menu.shop.buyColor.style.setProperty('--c', `var(--${remainingColors[animations.colorButton.result]})`)
+            ui.menu.shop.buyColor.style.setProperty('--c-outline', `var(--${remainingColors[animations.colorButton.result]}-outline)`)
+
+        } break
+        case 2: {
+            if (animations.colorButton.progress < 1) {
+                animations.colorButton.progress = Math.min(animations.colorButton.progress+dt/(7.5*settings.animationTime), 1)
+                animations.colorButton.angle = animations.colorButton.from+(animations.colorButton.to-animations.colorButton.from)*animations.colorButton.progress*animations.colorButton.progress*(3-2*animations.colorButton.progress)
+                ui.menu.menuControls.colorButton.style.setProperty('--angle', animations.colorButton.angle + 'deg')
+                if (animations.colorButton.progress >= 1) {animations.colorButton.angle = animations.colorButton.from = animations.colorButton.to = animations.colorButton.type = 0}
+            }
+        } break
+    }
+
+    switch (animations.playButton.type) {
+        case 1: {
+            switch (animations.playButton.state) {
+                case 1: {
+                    animations.playButton.time += dt
+                    if (animations.playButton.time >= 3*30 && playerSlot == -1) {
+                        animations.playButton.result = 2
+                        invalidServers[lobby.id] = true
+                        ui.menu.message.textContent = `failed to connect to ${lobby.id}`
+                        animations.playButton.state = 2
+                        playSound('negativeaction2')
+                        ws.close()
+                    }
+                    animations.playButton.speed += 3.58*dt/settings.spinTime
+                    animations.playButton.speed *= Math.pow(0.905, dt/settings.spinTime)
+                    animations.playButton.angle += animations.playButton.speed*dt/settings.spinTime
+                } break
+                case 2: {
+                    let threshold = 0.1
+                    animations.playButton.speed *= (Math.round((animations.playButton.angle+animations.playButton.speed*9.526)/90)*90-animations.playButton.angle)/(Math.round((animations.playButton.angle+animations.playButton.speed*9.526)/90)*90-animations.playButton.angle+(animations.playButton.speed-threshold)*dt/settings.spinTime)
+                    animations.playButton.angle += animations.playButton.speed*dt/settings.spinTime
+                    if (animations.playButton.speed < threshold) {
+                        animations.playButton.type = 0
+                        animations.playButton.state = 0
+                        animations.playButton.angle = 0
+                        animations.playButton.speed = 0
+                        if (animations.playButton.result == 1) {animations.playButton.result = 0}
+                    }
+                } break
+            }
+            ui.menu.menuControls.playButton.style.setProperty('--angle', animations.playButton.angle + 'deg')
+        } break
+    }
+    ui.menu.menuControls.playButton.classList.toggle('waiting', animations.playButton.result === 3)
+    ui.menu.menuControls.playButton.classList.toggle('retry', animations.playButton.result === 2)
+    ui.menu.menuControls.playButton.classList.toggle('finished', animations.playButton.result === 1)
+
+    if (animations.settingsButton.progress < 1) {
+        animations.settingsButton.progress = Math.min(animations.settingsButton.progress+dt/(7.5*settings.animationTime), 1)
+        animations.settingsButton.angle = (3-2*animations.settingsButton.type)*90*animations.settingsButton.progress*animations.settingsButton.progress*(3-2*animations.settingsButton.progress)
+        ui.menu.bottomRow.settingsButton.style.setProperty('--angle', animations.settingsButton.angle + 'deg')
+        if (animations.settingsButton.progress >= 1) {animations.settingsButton.angle = 0}
+    }
+    if (animations.changelogButton.progress < 1) {
+        animations.changelogButton.progress = Math.min(animations.changelogButton.progress+dt/(7.5*settings.animationTime), 1)
+        animations.changelogButton.angle = (3-2*animations.changelogButton.type)*90*animations.changelogButton.progress*animations.changelogButton.progress*(3-2*animations.changelogButton.progress)
+        ui.menu.bottomRow.changelogButton.style.setProperty('--angle', animations.changelogButton.angle + 'deg')
+        if (animations.changelogButton.progress >= 1) {animations.changelogButton.angle = 0}
+    }
+    if (animations.discordButton.progress < 1) {
+        animations.discordButton.progress = Math.min(animations.discordButton.progress+dt/(7.5*settings.animationTime), 1)
+        animations.discordButton.angle = 180*animations.discordButton.progress*animations.discordButton.progress*(3-2*animations.discordButton.progress)
+        ui.menu.bottomRow.discordButton.style.setProperty('--angle', animations.discordButton.angle + 'deg')
+        if (animations.discordButton.progress >= 1) {animations.discordButton.angle = 0}
+    }
+}
+
+function updateMenuBg(dt) {
+    menuBgX += (-mouseX*0.03-menuBgX)*(1-Math.pow(0.64,dt))
+    menuBgY += (-mouseY*0.03-menuBgY)*(1-Math.pow(0.64,dt))
+    if (menuBgImg.complete && menuBgImg.naturalWidth) {
+        let ratio = menuBgImg.width/menuBgImg.height
+        let dw = Math.max(canvas.width, canvas.height*ratio)*1.1/scale
+        let dh = dw/ratio
+        animations.bgImage.opacity += ((scene == 0 ? 1 : 0)*2-1)*(dt/(15*settings.animationTime))
+        animations.bgImage.opacity = clamp(animations.bgImage.opacity, 0, 1)
+        if (animations.bgImage.opacity != 0) {
+            ctx.globalAlpha = animations.bgImage.opacity
+            ctx.drawImage(menuBgImg, -dw/2+menuBgX/scale, -dh/2+menuBgY/scale, dw, dh)
+            ctx.globalAlpha = 1
+        }
+    }
+}
+
+//
+
 function parseMarkdown(text) {
     let fragment = document.createDocumentFragment()
     let lines = text.split(" \\n ")
@@ -508,4 +658,26 @@ function tipsLoop() {
             if (scene == 0) {ui.menu.tips.style.opacity = 1}
         }, 1000*settings.animationTime)
     }, 10000)
+}
+
+function loadPanelData() {
+    changelogData = null
+    fetch('changelog.json', {cache: 'no-store'})
+        .then(r => r.json())
+        .then(d => {
+            changelogData = d
+            if (changelogData) console.log('loaded changelog data')
+            else console.log("couldn't load changelog data")
+        })
+        .catch(() => console.log("couldn't load changelog data"))
+
+    settingsData = null
+    fetch('settings.json', {cache: 'no-store'})
+        .then(r => r.json())
+        .then(d => {
+            settingsData = d
+            if (settingsData) console.log('loaded settings data')
+            else console.log("couldn't load settings data")
+        })
+        .catch(() => console.log("couldn't load settings data"))
 }

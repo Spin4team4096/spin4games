@@ -1,2 +1,5 @@
 # local dev symlinks to the shared folder
 **/client/shared
+
+# local dev tools
+/tools

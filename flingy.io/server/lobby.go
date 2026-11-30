@@ -10,16 +10,16 @@ import (
 
 // Structs
 type LobbyConfig struct {
-	ID              string  `json:"id"`
-	Gamemode        string  `json:"gamemode"`
-	TeamCount       int     `json:"teamCount"`
-	PlayerLimit     int     `json:"playerLimit"`
-	MinPlayers      int     `json:"minPlayers"`
-	BorderRadius    int     `json:"borderRadius"`
-	MinBorderRadius int     `json:"minBorderRadius"`
-	MatchTime       int     `json:"matchTime"`
-	CountdownTime   int     `json:"countdownTime"`
-	AddMoney        bool    `json:"addMoney"`
+	ID              string `json:"id"`
+	Gamemode        string `json:"gamemode"`
+	TeamCount       int    `json:"teamCount"`
+	PlayerLimit     int    `json:"playerLimit"`
+	MinPlayers      int    `json:"minPlayers"`
+	BorderRadius    int    `json:"borderRadius"`
+	MinBorderRadius int    `json:"minBorderRadius"`
+	MatchTime       int    `json:"matchTime"`
+	CountdownTime   int    `json:"countdownTime"`
+	AddMoney        bool   `json:"addMoney"`
 }
 type Player struct {
 	Active                   bool
@@ -41,7 +41,7 @@ type Player struct {
 	ColorIndex               int
 	Team                     int
 
-	LeftMouseDown    bool
+	Flinging         bool
 	FlingUsed        bool
 	TimeLeftImmune   float64
 	TimeUntilRespawn float64

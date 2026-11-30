@@ -336,7 +336,7 @@ func decodePacket(c *clientData, data []byte) (err error) {
 			return nil
 		case -2:
 			flags := r.u8()
-			down := (flags)&1 != 0
+			flinging := (flags)&1 != 0
 			color := (flags >> 1) & 0b11111
 
 			x := float64(r.f32())
@@ -356,7 +356,7 @@ func decodePacket(c *clientData, data []byte) (err error) {
 			lobby := lobbies[c.lobbyID]
 			slot := c.slot
 
-			lobby.Player[slot].LeftMouseDown = down
+			lobby.Player[slot].Flinging = flinging
 			lobby.Player[slot].ColorIndex = int(color)
 			lobby.Player[slot].WorldMouseX = x
 			lobby.Player[slot].WorldMouseY = y

@@ -17,7 +17,6 @@
 
 ### Misc
 - in-game sounds (UI sounds exist; gameplay sfx don't)
-- route the fling input through `settings.keybinds.fling` (already `['mouse0', ' ']`); gameplay still reads raw `leftMouseDown`, so derive the packet's `down` flag from the bind state
 - live ping: either nothing or a real ping/pong packet (join-handshake RTT isn't live)
 - expire `invalidServers` marks after ~30-60s using timestamps instead of blacklisting for the whole session
 - interpolation/predict for entity movement (the smoothing setting)
