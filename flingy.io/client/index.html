@@ -66,6 +66,7 @@
     <script src="shared/core/draw.js"></script>
     <script src="shared/core/storage.js"></script>
     <script src="shared/core/input.js"></script>
+    <script src="shared/io-game/init.js"></script>
     <script src="shared/io-game/sound.js"></script>
     <script src="shared/io-game/firebase.js"></script>
     <script src="shared/io-game/ui.js"></script>
@@ -79,65 +80,10 @@
         
         // Setup
 
-        // UI Setup
-        fov = 480
-        scale = 1
-        uiScale = 1
-
-        const canvas = document.getElementById('game')
-        const ctx = canvas.getContext('2d')
-
-        // Firebase Setup
-
         watchFirebaseServers("flingy2/lobbies")
         watchFirebaseStatus("flingy2/status", 'flingy_v2_statusMessage')
-        
+
         // Event Listeners
-
-        addEventListener('resize', resize)
-        function resize() {
-            canvas.width = Math.round(innerWidth*devicePixelRatio*settings.resolutionScale)
-            canvas.height = Math.round(innerHeight*devicePixelRatio*settings.resolutionScale)
-
-            scale = Math.max(canvas.width/(fov*16/9), canvas.height/fov)
-            uiScale = Math.max(innerWidth, innerHeight*16/9)/1920*settings.uiScale
-
-            document.documentElement.style.setProperty('--ui', uiScale)
-            ctx.setTransform(scale, 0, 0, scale, canvas.width/2, canvas.height/2)
-        }
-
-        addEventListener('keydown', e => {
-            if (e.target.matches?.('input, textarea, select') || e.target.isContentEditable) return
-            if (isBindPressed(keybinds.toggleSettings) && !e.repeat) toggleSettings()
-            if (isBindPressed(keybinds.toggleChangelog) && !e.repeat) toggleChangelog()
-            if (settingsPage != 0) {
-                if (e.key == '0' && !e.repeat) {
-                    settingsPage = 1
-                    renderPanel(ui.settings, settingsData[settingsPage])
-                    playSound('bwooop', 1, 0.9)
-                }
-                if (e.key == '1' && !e.repeat) {
-                    settingsPage = 2
-                    renderPanel(ui.settings, settingsData[settingsPage])
-                    playSound('bwooop', 1, randomFloat(0.9,1.1))
-                }
-                if (e.key == '2' && !e.repeat) {
-                    settingsPage = 3
-                    renderPanel(ui.settings, settingsData[settingsPage])
-                    playSound('bwooop', 1, randomFloat(0.9,1.1))
-                }
-                if (e.key == '3' && !e.repeat) {
-                    settingsPage = 4
-                    renderPanel(ui.settings, settingsData[settingsPage])
-                    playSound('bwooop', 1, randomFloat(0.9,1.1))
-                }
-            }
-            if (isBindPressed(keybinds.showPerformance) && !e.repeat && settings.showPerformanceActivation == 'toggle') performanceOpen = !performanceOpen
-            if (isBindPressed(keybinds.showDebug) && !e.repeat && settings.showDebugActivation == 'toggle') debugOpen = !debugOpen
-            if (isBindPressed(keybinds.renderDebug) && !e.repeat && settings.renderDebugActivation == 'toggle') renderDebugOpen = !renderDebugOpen
-            if (isBindPressed(keybinds.toggleLeaderboard) && !e.repeat) settings.showLeaderboard = !settings.showLeaderboard
-            if (isBindPressed(keybinds.toggleMinimap) && !e.repeat) settings.showMinimap = !settings.showMinimap
-        })
 
         // Specific Functions
 
@@ -432,79 +378,44 @@
             }
         }
 
-        // init 
-        server = null
-        servers = {}
-        invalidServers = {}
-        prev = null
-        curr = null
-        lobby = {
-            id: null,
-            config: {},
-            tick: -1,
-            running: false,
-            closing: false,
-            state: 0,
-            tps: 0,
+        function loadSettings() {
+            resize()
+            masterGain.gain.value = settings.volume
+            document.documentElement.style.setProperty('--transition', settings.animationTime)
+            document.documentElement.style.setProperty('--image-rendering', settings.imageScaling)
+        }
+
+        function buildTips() {
+            tips = [
+                "***DRINK WATER***",
+                "**Spin to grow** your flail!",
+                "Flails get **harder** to turn the **heavier** they get.",
+                `Press **${formatBinds(keybinds.fling)}** to release your flail!`,
+                "**Aim tip:** Put your mouse on the target, **do a 360** with your mouse, then fling after you turn 270 degrees (right angle)",
+                `Press **${formatBinds(keybinds.showPerformance)}/${formatBinds(keybinds.showDebug)}/${formatBinds(keybinds.renderDebug)}** to show fps/ping or debug`,
+                "Each kill gives **1 fling 🪙**. Spend them to unlock colors!",
+                "**<--** Flex your fling count in the **DISCORD!**",
+                "*SPIN SPIN SPIN SPIN SPIN SPIN SPIN SPIN*",
+                "I am *super* proud of this UI :D",
+                "This game was **NOT** vibe-coded.",
+                `You can press **${formatBinds(keybinds.toggleSettings)}/${formatBinds(keybinds.toggleChangelog)}** to open the left sidebar panels!`,
+                `You can use numbers like **0/1/2/3** to navigate settings.`,
+                `Found a bug? Got a suggestion? Join the [Discord!](https://discord.gg/z2uZvEXfPx)`,
+            ]
+        }
+
+        // init
+
+        loadDefaults()
+        fov = 480
+        Object.assign(lobby, {
             borderRadius: 0,
-            player: [],
-        }
-        settings = {
-            uiScale: 1,
-            volume: 1,
-            animationTime: 1,
-            spinTime: 1,
-            showLeaderboard: true,
-            showMinimap: true,
-            resolutionScale: 0.75,
-            imageScaling: 'auto',
-            smoothing: 'predict',
-            showPerformanceActivation: 'toggle',
-            showDebugActivation: 'toggle',
-            renderDebugActivation: 'toggle',
-        }
-        keybinds = {
-            showPerformance: ['f'],
-            showDebug: ['i'],
-            renderDebug: ['o'],
-            toggleSettings: ['escape'],
-            toggleChangelog: ['tab'],
-            toggleLeaderboard: ['p'],
-            toggleMinimap: ['m'],
-            spectate: ['h'],
-            spectateUp: ['w'],
-            spectateLeft: ['a'],
-            spectateDown: ['s'],
-            spectateRight: ['d'],
+        })
+        Object.assign(keybinds, {
             fling: ['mouse0', ' '],
-        }
-        playerSlot = -1
-        playerColor = 'red'
-        unlockedColors = []
-        remainingColors = []
-        coins = 0
-        colorPrice = Infinity
-        settingsPage = 0
-        changelogOpen = false
-        performanceOpen = false
-        debugOpen = false
-        renderDebugOpen = false
-        menuBgX = 0
-        menuBgY = 0
-        cameraX = 0
-        cameraY = 0
-        cameraTargetX = 0
-        cameraTargetY = 0
-        cameraSpeed = 0
-        deathScreenOpacity = 0
-        inputTimer = 0
-        scene = 0
-        ws = null
-        let fpsFrames = 0, fpsWindow = performance.now(), fpsAvg = 0, fpsLast = 0
-        let mspfSum = 0, mspfCount = 0, mspfAvg = 0, mspfLast = 0
+        })
         resize()
         
-
         // render loop
         lastFrame = performance.now()
 
@@ -851,32 +762,6 @@ Packet Timing: last: ${prev ? `${(curr.timestamp-prev.timestamp).toFixed(1)}` : 
         menuBgImg.src = 'images/menubgflipped.png'
 
         loadPanelData()
-
-        function loadSettings() {
-            resize()
-            masterGain.gain.value = settings.volume
-            document.documentElement.style.setProperty('--transition', settings.animationTime)
-            document.documentElement.style.setProperty('--image-rendering', settings.imageScaling)
-        }
-
-        function buildTips() {
-            tips = [
-                "***DRINK WATER***",
-                "**Spin to grow** your flail!",
-                "Flails get **harder** to turn the **heavier** they get.",
-                `Press **${formatBinds(keybinds.fling)}** to release your flail!`,
-                "**Aim tip:** Put your mouse on the target, **do a 360** with your mouse, then fling after you turn 270 degrees (right angle)",
-                `Press **${formatBinds(keybinds.showPerformance)}/${formatBinds(keybinds.showDebug)}/${formatBinds(keybinds.renderDebug)}** to show fps/ping or debug`,
-                "Each kill gives **1 fling 🪙**. Spend them to unlock colors!",
-                "**<--** Flex your fling count in the **DISCORD!**",
-                "*SPIN SPIN SPIN SPIN SPIN SPIN SPIN SPIN*",
-                "I am *super* proud of this UI :D",
-                "This game was **NOT** vibe-coded.",
-                `You can press **${formatBinds(keybinds.toggleSettings)}/${formatBinds(keybinds.toggleChangelog)}** to open the left sidebar panels!`,
-                `You can use numbers like **0/1/2/3** to navigate settings.`,
-                `Found a bug? Got a suggestion? Join the [Discord!](https://discord.gg/z2uZvEXfPx)`,
-            ]
-        }
 
         requestAnimationFrame(frame)
         localStorageLoop()

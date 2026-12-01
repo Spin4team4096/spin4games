@@ -200,6 +200,39 @@ addEventListener('pointerdown', e => {
     }
 })
 
+addEventListener('keydown', e => {
+    if (e.target.matches?.('input, textarea, select') || e.target.isContentEditable) return
+    if (isBindPressed(keybinds.toggleSettings) && !e.repeat) toggleSettings()
+    if (isBindPressed(keybinds.toggleChangelog) && !e.repeat) toggleChangelog()
+    if (settingsPage != 0) {
+        if (e.key == '0' && !e.repeat) {
+            settingsPage = 1
+            renderPanel(ui.settings, settingsData[settingsPage])
+            playSound('bwooop', 1, 0.9)
+        }
+        if (e.key == '1' && !e.repeat) {
+            settingsPage = 2
+            renderPanel(ui.settings, settingsData[settingsPage])
+            playSound('bwooop', 1, randomFloat(0.9,1.1))
+        }
+        if (e.key == '2' && !e.repeat) {
+            settingsPage = 3
+            renderPanel(ui.settings, settingsData[settingsPage])
+            playSound('bwooop', 1, randomFloat(0.9,1.1))
+        }
+        if (e.key == '3' && !e.repeat) {
+            settingsPage = 4
+            renderPanel(ui.settings, settingsData[settingsPage])
+            playSound('bwooop', 1, randomFloat(0.9,1.1))
+        }
+    }
+    if (isBindPressed(keybinds.showPerformance) && !e.repeat && settings.showPerformanceActivation == 'toggle') performanceOpen = !performanceOpen
+    if (isBindPressed(keybinds.showDebug) && !e.repeat && settings.showDebugActivation == 'toggle') debugOpen = !debugOpen
+    if (isBindPressed(keybinds.renderDebug) && !e.repeat && settings.renderDebugActivation == 'toggle') renderDebugOpen = !renderDebugOpen
+    if (isBindPressed(keybinds.toggleLeaderboard) && !e.repeat) settings.showLeaderboard = !settings.showLeaderboard
+    if (isBindPressed(keybinds.toggleMinimap) && !e.repeat) settings.showMinimap = !settings.showMinimap
+})
+
 function updateUiAnimations(dt) {
     remainingColors = playerColors.filter(c => !unlockedColors.includes(c))
     colorPrice = unlockedColors.length-3
