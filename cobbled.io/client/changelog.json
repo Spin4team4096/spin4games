@@ -1,6 +1,7 @@
 {
     "title": "CHANGELOG",
     "children": [
+        {"type": "text", "label": "**Found a mistake/question? Ask me, @spin4096 on [Discord](https://discord.gg/z2uZvEXfPx) **", "size": 15, "opacity": 1},
         {
             "type": "section",
             "label": "v4.0.0",
@@ -341,6 +342,10 @@
                         },
                         {
                             "type": "text",
+                            "label": "ㅤ"
+                        },
+                        {
+                            "type": "text",
                             "label": "Also, as a test I'm gonna be running this overnight on my ~~slow~~ server laptop to see if it explodes or not (idk how performant this is yet lol). Feel free to playtest at [cobbled.io](https://cobbled.io) :D"
                         },
                         {
@@ -375,7 +380,7 @@
                 },
                 {
                     "type": "text",
-                    "label": "### **What's gonna be different?**"
+                    "label": "**What's gonna be different?**"
                 },
                 {
                     "type": "text",
@@ -2326,7 +2331,7 @@
         },
         {
             "type": "text",
-            "label": "The below changelogs are from the very old v1 version:",
+            "label": "The below changelogs are from the very old v1 version (PenguinMod):",
             "size": 20
         },
         {

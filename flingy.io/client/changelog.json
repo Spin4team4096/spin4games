@@ -1,6 +1,7 @@
 {
     "title": "CHANGELOG",
     "children": [
+        {"type": "text", "label": "**Found a mistake/question? Ask me, @spin4096 on [Discord](https://discord.gg/z2uZvEXfPx) **", "size": 15, "opacity": 1},
         {
             "type": "section",
             "label": "v2.1.0",

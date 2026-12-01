@@ -3,7 +3,6 @@
 ### UI
 - right click to open color dropdown
 - gamemode selector in the menu (FFA / TDM), also used to filter `pickServer` and drive `gamemodeList`
-- hide the HUD when scene == 0 (leave button etc.)
 - tips are meant to be randomly shuffled every cycle like in old flingy.io
 
 ### HUD

@@ -3,3 +3,6 @@
 
 # local dev tools
 /tools
+
+# local opencode context
+/AGENTS.md
