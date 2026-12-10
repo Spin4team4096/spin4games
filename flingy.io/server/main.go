@@ -346,8 +346,9 @@ func main() {
 					}
 					if dx != 0 || dy != 0 {
 						d := math.Hypot(dx, dy)
-						p.SpeedX += dx / d * 0.3 * dt
-						p.SpeedY += dy / d * 0.3 * dt
+						movementScale := 1 - 0.5*(clamp(math.Abs(p.AngularVelocity)/20, 0, 1))
+						p.SpeedX += dx / d * 0.3 * dt * movementScale
+						p.SpeedY += dy / d * 0.3 * dt * movementScale
 					}
 
 					p.SpeedX *= math.Pow(0.92, dt)
