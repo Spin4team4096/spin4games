@@ -69,6 +69,7 @@
     <script src="shared/io-game/sound.js"></script>
     <script src="shared/io-game/firebase.js"></script>
     <script src="shared/io-game/ui.js"></script>
+    <script src="shared/io-game/performance.js"></script>
     <script>
 
         if (window.location.hostname == 'cobbled.io' || window.location.hostname == 'beta.cobbled.io') {
@@ -270,10 +271,8 @@
 
         function frame(now) {
             requestAnimationFrame(frame)
-            let frameStart = performance.now()
-
-            dt = Math.min((now-lastFrame)/1000*30, 1.5)
-            lastFrame = now
+            
+            startFrame(now)
 
             // interpolate
             if (settings.smoothing != "off") {
@@ -384,8 +383,9 @@
                     ui.hud.leaveButton.style.visibility = 'hidden'
                     drawText(
 `=== PERFORMANCE === (${formatBinds(keybinds.showDebug)} to close)
-FPS: ${fpsAvg.toFixed(1)} avg (${fpsLast.toFixed(1)} last)
-MSPF: ${mspfAvg.toFixed(1)} avg (${mspfLast.toFixed(1)} last)
+FPS: ${fpsAvg.toFixed(1)} avg (${(1000/frameMs).toFixed(1)} last)
+Frame: ${frameMsAvg.toFixed(2)} avg (${frameMs.toFixed(2)} last)
+JS: ${jsMsAvg.toFixed(2)} avg (${jsMs.toFixed(2)} last)
 Server TPS: ${lobby.tps.toFixed(1)}
 Resolution: ${canvas.width}x${canvas.height} (${settings.resolutionScale}x of ${Math.round(innerWidth*devicePixelRatio)}x${Math.round(innerHeight*devicePixelRatio)})
 
@@ -412,8 +412,9 @@ Invalid Servers: ${JSON.stringify(invalidServers)}
                     ui.hud.leaveButton.style.visibility = 'hidden'
                     drawText(
 `=== SHORTENED === (${formatBinds(keybinds.showPerformance)} to close)
-FPS: ${fpsAvg.toFixed(1)} avg (${fpsLast.toFixed(1)} last)
-MSPF: ${mspfAvg.toFixed(1)} avg (${mspfLast.toFixed(1)} last)
+FPS: ${fpsAvg.toFixed(1)} avg (${(1000/frameMs).toFixed(1)} last)
+Frame: ${frameMsAvg.toFixed(2)} avg (${frameMs.toFixed(2)} last)
+JS: ${jsMsAvg.toFixed(2)} avg (${jsMs.toFixed(2)} last)
 Res: ${canvas.width}x${canvas.height} (${settings.resolutionScale}x)
 Ping: #ms avg (#ms last). For now, you get:
 Packet Timing: last: ${prev ? `${(curr.timestamp-prev.timestamp).toFixed(1)}` : `n/a`}ms, current: ${prev ? (performance.now()-curr.timestamp).toFixed(1) : 'n/a'}ms
@@ -429,25 +430,9 @@ Packet Timing: last: ${prev ? `${(curr.timestamp-prev.timestamp).toFixed(1)}` : 
                 
             }
 
-            updateMenuBg(dt)
+            if (scene == 0) updateMenuBg(dt)
 
-            // fps // performance
-            fpsFrames++
-            if (now-fpsWindow >= 1000) {
-                fpsLast = fpsAvg
-                fpsAvg = fpsFrames*1000/(now-fpsWindow)
-                fpsFrames = 0
-                fpsWindow = now
-            }
-
-            mspfSum += performance.now()-frameStart
-            mspfCount++
-            if (mspfCount >= 60) {
-                mspfLast = mspfAvg
-                mspfAvg = mspfSum/mspfCount
-                mspfSum = 0
-                mspfCount = 0
-            }
+            endFrame(now)
         }
 
         function localStorageLoop() {

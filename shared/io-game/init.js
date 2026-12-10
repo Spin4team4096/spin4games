@@ -83,6 +83,13 @@ function loadDefaults() {
     inputTimer = 0
     scene = 0
     ws = null
-    fpsFrames = 0, fpsWindow = performance.now(), fpsAvg = 0, fpsLast = 0
-    mspfSum = 0, mspfCount = 0, mspfAvg = 0, mspfLast = 0
+    fpsAvg = 0
+    frameMs = 0
+    frameMsAvg = 0
+    frameMsSum = 0
+    jsMs = 0
+    jsMsAvg = 0
+    jsMsSum = 0
+    sampleCount = 0
+    sampleWindow = performance.now()
 }
