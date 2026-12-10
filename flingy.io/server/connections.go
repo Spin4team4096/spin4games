@@ -96,7 +96,7 @@ func handleConnection(w http.ResponseWriter, r *http.Request) {
 // -2: Client Data: Client inputs go here
 
 func encodePacket(packetType int, data any) []byte {
-	version := 1 // REMEMBER TO KEEP SYNCED WITH CLIENT
+	version := 2 // REMEMBER TO KEEP SYNCED WITH CLIENT
 	switch packetType {
 	case 1:
 		w := newPacketWriter(2 + 2)
@@ -265,7 +265,7 @@ func decodePacket(c *clientData, data []byte) (err error) {
 		return fmt.Errorf("packet too short to even read")
 	}
 	r := newPacketReader(data)
-	if version := r.u8(); version == 1 { // REMEMBER TO KEEP SYNCED WITH CLIENT
+	if version := r.u8(); version == 2 { // REMEMBER TO KEEP SYNCED WITH CLIENT
 		packetType := r.i8()
 		switch packetType {
 		case -1:
@@ -339,6 +339,12 @@ func decodePacket(c *clientData, data []byte) (err error) {
 			flinging := (flags)&1 != 0
 			color := (flags >> 1) & 0b11111
 
+			flags = r.u8()
+			moveUp := (flags>>0)&1 != 0
+			moveLeft := (flags>>1)&1 != 0
+			moveDown := (flags>>2)&1 != 0
+			moveRight := (flags>>3)&1 != 0
+
 			x := float64(r.f32())
 			y := float64(r.f32())
 
@@ -358,6 +364,10 @@ func decodePacket(c *clientData, data []byte) (err error) {
 
 			lobby.Player[slot].Flinging = flinging
 			lobby.Player[slot].ColorIndex = int(color)
+			lobby.Player[slot].MoveUp = moveUp
+			lobby.Player[slot].MoveLeft = moveLeft
+			lobby.Player[slot].MoveDown = moveDown
+			lobby.Player[slot].MoveRight = moveRight
 			lobby.Player[slot].WorldMouseX = x
 			lobby.Player[slot].WorldMouseY = y
 			lobbiesMu.Unlock()

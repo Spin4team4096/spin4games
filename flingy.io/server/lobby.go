@@ -22,24 +22,25 @@ type LobbyConfig struct {
 	AddMoney        bool   `json:"addMoney"`
 }
 type Player struct {
-	Active                   bool
-	Alive                    bool
-	HP                       float64
-	Username                 string
-	X, Y                     float64
-	SpeedX, SpeedY           float64
-	Radius                   float64
-	FlailX, FlailY           float64
-	FlailSpeedX, FlailSpeedY float64
-	FlailConnected           bool
-	FlailRadius              float64
-	Direction                float64
-	AngularVelocity          float64
-	WorldMouseX, WorldMouseY float64
-	Rank                     int
-	Immune                   bool
-	ColorIndex               int
-	Team                     int
+	Active                                bool
+	Alive                                 bool
+	HP                                    float64
+	Username                              string
+	X, Y                                  float64
+	SpeedX, SpeedY                        float64
+	Radius                                float64
+	FlailX, FlailY                        float64
+	FlailSpeedX, FlailSpeedY              float64
+	FlailConnected                        bool
+	FlailRadius                           float64
+	Direction                             float64
+	AngularVelocity                       float64
+	WorldMouseX, WorldMouseY              float64
+	MoveUp, MoveLeft, MoveDown, MoveRight bool
+	Rank                                  int
+	Immune                                bool
+	ColorIndex                            int
+	Team                                  int
 
 	Flinging         bool
 	FlingUsed        bool

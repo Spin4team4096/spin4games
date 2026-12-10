@@ -70,6 +70,7 @@
     <script src="shared/io-game/sound.js"></script>
     <script src="shared/io-game/firebase.js"></script>
     <script src="shared/io-game/ui.js"></script>
+    <script src="shared/io-game/performance.js"></script>
     <script>
 
         if (window.location.hostname == 'flingy.io' || window.location.hostname == 'beta.flingy.io') {
@@ -77,7 +78,7 @@
         } else {
             console.log('%c✅ You\'re local, all good', 'background: rgba(0,255,0,0.2); color: black; font-size: 16px; padding: 4px;')
         }
-        
+
         // Setup
 
         watchFirebaseServers("flingy2/lobbies")
@@ -162,7 +163,7 @@
             ui.menu.message.textContent = `Connecting to lobby ${lobby.id}`
             ws = new WebSocket(url)
             ws.binaryType = "arraybuffer"
-            
+
             ws.addEventListener('open', () => {
                 console.log(`Connected to websocket of lobby ${id} (${url})`)
                 ws.send(encodePacket(-1, {
@@ -186,7 +187,7 @@
         }
 
         function encodePacket(packetType, data) {
-            version = 1
+            version = 2 // REMEMBER TO KEEP SYNCED WITH CLIENT
             switch (packetType) {
                 case -1: {
                     let lobbyID = new TextEncoder().encode(data.id)
@@ -214,7 +215,7 @@
                     return packet
                 } break
                 case -2: {
-                    let bufferSize = 2+1+8
+                    let bufferSize = 2+2+8
                     let buffer = new ArrayBuffer(bufferSize)
                     let packet = new DataView(buffer)
                     let i = 0
@@ -222,8 +223,15 @@
                     packet.setInt8(i, packetType) ;i += 1
 
                     let flags = 0
-                    if (data.down) flags |= 0b00000001
+                    if (data.flinging) flags |= 0b00000001
                     flags |= (data.color & 0b00011111) << 1
+                    packet.setUint8(i, flags) ;i += 1
+
+                    flags = 0
+                    if (data.moveUp) flags |= 0b00000001
+                    if (data.moveLeft) flags |= 0b00000001 << 1
+                    if (data.moveDown) flags |= 0b00000001 << 2
+                    if (data.moveRight) flags |= 0b00000001 << 3
                     packet.setUint8(i, flags) ;i += 1
 
                     packet.setFloat32(i, data.x, true) ;i += 4
@@ -234,12 +242,12 @@
                 default: console.warn(`idk what packet ${packetType} is`) ;return null
             }
         }
-        
+
         function decodePacket(data) {
             let packet = new DataView(data)
             let i = 0
             let version = packet.getUint8(i) ;i += 1
-            if (version != 1) {console.warn(`outdated version ${version}, wtf!?`); return}
+            if (version != 2) {console.warn(`outdated version ${version}, wtf!?`); return} // REMEMBER TO KEEP SYNCED WITH CLIENT
             let packetType = packet.getInt8(i) ;i += 1
             switch (packetType) {
                 case 1: {
@@ -325,7 +333,7 @@
 
                     if (settings.smoothing != 'off') {
                         curr = {
-                            ...lobby, 
+                            ...lobby,
                             player: lobby.player.map(p => ({...p})),
                             timestamp: performance.now(),
                         }
@@ -348,7 +356,7 @@
                 } break
                 default: console.warn(`idk what packet ${packetType} is`) ;break
             }
-            
+
         }
 
         function interpolateLobby(a) { // turn 30tps into 120fps baby
@@ -413,18 +421,20 @@
         })
         Object.assign(keybinds, {
             fling: ['mouse0', ' '],
+            moveUp: ['w'],
+            moveLeft: ['a'],
+            moveDown: ['s'],
+            moveRight: ['d'],
         })
         resize()
-        
+
         // render loop
         lastFrame = performance.now()
 
         function frame(now) {
             requestAnimationFrame(frame)
-            let frameStart = performance.now()
 
-            dt = Math.min((now-lastFrame)/1000*30, 1.5)
-            lastFrame = now
+            startFrame(now)
 
             // interpolate
             if (settings.smoothing != "off") {
@@ -516,7 +526,7 @@
                     cameraX += (cameraTargetX-cameraX)/5
                     cameraY += (cameraTargetY-cameraY)/5
                 }
-                
+
                 // input
                 worldMouseX = (mouseX/scale)+cameraX
                 worldMouseY = (mouseY/scale)+cameraY
@@ -527,9 +537,13 @@
                     inputTimer -= 1
 
                     ws.send(encodePacket(-2, {
-                        down: isBindPressed(keybinds.fling),
+                        flinging: isBindPressed(keybinds.fling),
                         x: worldMouseX,
                         y: worldMouseY,
+                        moveUp: isBindPressed(keybinds.moveUp),
+                        moveLeft: isBindPressed(keybinds.moveLeft),
+                        moveDown: isBindPressed(keybinds.moveDown),
+                        moveRight: isBindPressed(keybinds.moveRight),
                         color: playerColors.indexOf(playerColor) || 0,
                     }))
                 }
@@ -569,7 +583,7 @@
                 ctx.arc(-cameraX, -cameraY, lobby.borderRadius, 0, 2*Math.PI)
                 ctx.fill('evenodd')
                 drawCircle(-cameraX, -cameraY, lobby.borderRadius+2, null, `#000000${toHex(0.10)}`, 2)
-                
+
                 // Entities - no: en titties :P
                 // yes i used the same joke from old.cobbled.io's and old.flingy.io's code, cry about it     // Players <-- for ctrl+f
                 for (let i = 0; i < lobby.config.playerLimit; i++) {
@@ -622,8 +636,9 @@
                     let p = lobby.player[playerSlot]
                     drawText(
 `=== PERFORMANCE === (${formatBinds(keybinds.showDebug)} to close)
-FPS: ${fpsAvg.toFixed(1)} avg (${fpsLast.toFixed(1)} last)
-MSPF: ${mspfAvg.toFixed(1)} avg (${mspfLast.toFixed(1)} last)
+FPS: ${fpsAvg.toFixed(1)} avg (${(1000/frameMs).toFixed(1)} last)
+Frame: ${frameMsAvg.toFixed(2)} avg (${frameMs.toFixed(2)} last)
+JS: ${jsMsAvg.toFixed(2)} avg (${jsMs.toFixed(2)} last)
 Server TPS: ${lobby.tps.toFixed(1)}
 Resolution: ${canvas.width}x${canvas.height} (${settings.resolutionScale}x of ${Math.round(innerWidth*devicePixelRatio)}x${Math.round(innerHeight*devicePixelRatio)})
 
@@ -634,7 +649,7 @@ Ready: ${ws ? ws.readyState : 'none'}
 Buffered: ${ws ? ws.bufferedAmount : 'none'}
 Smoothing: ${settings.smoothing == 'predict' ? 'interpolation' : settings.smoothing}
 
-=== LOBBY INFO === 
+=== LOBBY INFO ===
 ID: ${lobby.id} (${lobby.url})
 Gamemode: ${lobby.config.gamemode} ${lobby.config.teamCount ? `(${lobby.config.teamCount} teams)` : ``}
 Players: ${lobby.player.filter(p => p.active).length}/${lobby.config.playerLimit}. # humans, # bots
@@ -660,8 +675,9 @@ Invalid Servers: ${JSON.stringify(invalidServers)}
                     let p = lobby.player[playerSlot]
                     drawText(
 `=== SHORTENED === (${formatBinds(keybinds.showPerformance)} to close)
-FPS: ${fpsAvg.toFixed(1)} avg (${fpsLast.toFixed(1)} last)
-MSPF: ${mspfAvg.toFixed(1)} avg (${mspfLast.toFixed(1)} last)
+FPS: ${fpsAvg.toFixed(1)} avg (${(1000/frameMs).toFixed(1)} last)
+Frame: ${frameMsAvg.toFixed(2)} avg (${frameMs.toFixed(2)} last)
+JS: ${jsMsAvg.toFixed(2)} avg (${jsMs.toFixed(2)} last)
 Res: ${canvas.width}x${canvas.height} (${settings.resolutionScale}x)
 Ping: #ms avg (#ms last). For now, you get:
 Packet Timing: last: ${prev ? `${(curr.timestamp-prev.timestamp).toFixed(1)}` : `n/a`}ms, current: ${prev ? (performance.now()-curr.timestamp).toFixed(1) : 'n/a'}ms
@@ -674,28 +690,12 @@ Packet Timing: last: ${prev ? `${(curr.timestamp-prev.timestamp).toFixed(1)}` : 
                         drawText(playerColors[i], ((i-(playerColors.length-1)/2)*size)-size/2, -screenSizeY/2+size+6, 7, colors.fill[playerColors[i]], colors.outline[playerColors[i]], 1)
                     }
                 }
-                
+
             }
 
-            updateMenuBg(dt)
+            if (scene == 0) updateMenuBg(dt)
 
-            // fps // performance
-            fpsFrames++
-            if (now-fpsWindow >= 1000) {
-                fpsLast = fpsAvg
-                fpsAvg = fpsFrames*1000/(now-fpsWindow)
-                fpsFrames = 0
-                fpsWindow = now
-            }
-
-            mspfSum += performance.now()-frameStart
-            mspfCount++
-            if (mspfCount >= 60) {
-                mspfLast = mspfAvg
-                mspfAvg = mspfSum/mspfCount
-                mspfSum = 0
-                mspfCount = 0
-            }
+            endFrame(now)
         }
 
         function localStorageLoop() {
@@ -714,10 +714,10 @@ Packet Timing: last: ${prev ? `${(curr.timestamp-prev.timestamp).toFixed(1)}` : 
                 if (!unlockedColors || !unlockedColors.length) unlockedColors = ['red', 'orange', 'lime', 'blue']
                 unlockedColors = unlockedColors.filter(c => playerColors.includes(c))
                 unlockedColors.sort((a, b) => playerColors.indexOf(a)-playerColors.indexOf(b))
-                
+
                 playerColor = getStoredKey('flingy_v2_playerColor') || unlockedColors[Math.floor(Math.random()*unlockedColors.length)]
                 if (!unlockedColors.includes(playerColor)) {playerColor = unlockedColors[Math.floor(Math.random()*unlockedColors.length)]}
-            
+
                 coins = Number(getStoredKey('flingy_v2_coins')) || 0
 
                 try {Object.assign(settings, JSON.parse(getStoredKey('flingy_v2_settings') || '{}'))} catch {}

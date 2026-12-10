@@ -326,9 +326,28 @@ func main() {
 					}
 
 					// movement
-					if (p.WorldMouseX-p.X)*(p.WorldMouseX-p.X)+(p.WorldMouseY-p.Y)*(p.WorldMouseY-p.Y) > 25*25 {
-						p.SpeedX += cos * 0.3 * dt
-						p.SpeedY += sin * 0.3 * dt
+					//	if (p.WorldMouseX-p.X)*(p.WorldMouseX-p.X)+(p.WorldMouseY-p.Y)*(p.WorldMouseY-p.Y) > 25*25 {
+					//		p.SpeedX += cos * 0.3 * dt
+					//		p.SpeedY += sin * 0.3 * dt
+					//	}
+
+					dx, dy := 0.0, 0.0
+					if p.MoveLeft {
+						dx -= 1
+					}
+					if p.MoveRight {
+						dx += 1
+					}
+					if p.MoveUp {
+						dy -= 1
+					}
+					if p.MoveDown {
+						dy += 1
+					}
+					if dx != 0 || dy != 0 {
+						d := math.Hypot(dx, dy)
+						p.SpeedX += dx / d * 0.3 * dt
+						p.SpeedY += dy / d * 0.3 * dt
 					}
 
 					p.SpeedX *= math.Pow(0.92, dt)
