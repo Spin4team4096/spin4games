@@ -313,11 +313,7 @@ func main() {
 					if p.FlailConnected {
 						p.FlailRadius = clamp(p.FlailRadius+((math.Abs(p.AngularVelocity)/100-0.05)*dt), 2.5, 50)
 					} else {
-						if p.FlailRadius > 2.5 {
-							p.FlailRadius = clamp(p.FlailRadius-(0.15*dt), 0, 50)
-						} else {
-							p.FlailRadius = clamp(p.FlailRadius-(0.05*dt), 0, 50)
-						}
+						p.FlailRadius = clamp(p.FlailRadius-(0.15*dt), 0, 50)
 
 						if p.FlailRadius <= 0 || p.FlailSpeedX*p.FlailSpeedX+p.FlailSpeedY*p.FlailSpeedY < 0.25 {
 							p.FlailConnected = true

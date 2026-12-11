@@ -626,7 +626,7 @@
                     if (lobby.player[playerSlot].alive) {
                         let p = lobby.player[playerSlot]
                         drawCircle(mx+(p.flailX*k), my+(p.flailY*k), clamp(p.flailRadius/10, 0.5, 16), colors.fill[playerColors[p.colorIndex]])
-                        drawShape(mx+(p.x*k), my+(p.y*k), 2.5, 3, '#000000', null, 0, p.direction)
+                        drawShape(mx+(p.x*k), my+(p.y*k), 2.5, 5, '#000000', null, 0, p.direction)
                     }
                 }
 
