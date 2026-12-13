@@ -1,11 +1,58 @@
 {
     "title": "CHANGELOG",
     "children": [
-        {"type": "text", "label": "**Found a mistake/question? Ask me, @spin4096 on [Discord](https://discord.gg/z2uZvEXfPx) **", "size": 15, "opacity": 1},
+        {
+            "type": "text",
+            "label": "**Found a mistake/question? Ask me, @spin4096 on [Discord](https://discord.gg/z2uZvEXfPx) **",
+            "size": 15,
+            "opacity": 1
+        },
+        {
+            "type": "section",
+            "label": "v2.1.1",
+            "open": true,
+            "color": "red",
+            "children": [
+                {
+                    "type": "text",
+                    "label": "(2026.12.11 at 19:06 GMT)",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "text",
+                    "label": "announced this 2 days late",
+                    "opacity": 0.5,
+                    "size": 15
+                },
+                {
+                    "type": "server",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Added WASD movement"
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "label": "ㅤ"
+                },
+                {
+                    "type": "client",
+                    "children": [
+                        {
+                            "type": "point",
+                            "label": "Your player is now a pentagon on the minimap (others are still triangle)"
+                        }
+                    ]
+                }
+            ]
+        },
         {
             "type": "section",
             "label": "v2.1.0",
-            "open": true,
+            "open": false,
             "color": "red",
             "children": [
                 {

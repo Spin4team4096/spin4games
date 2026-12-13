@@ -686,8 +686,8 @@ Packet Timing: last: ${prev ? `${(curr.timestamp-prev.timestamp).toFixed(1)}` : 
                 if (settings.renderDebugActivation == 'toggle' ? renderDebugOpen : isBindPressed(keybinds.renderDebug)) {
                     for (let i = 0; i < playerColors.length; i++) {
                         let size = 30
-                        drawRect(((i-(playerColors.length-1)/2)*size)-size/2, -screenSizeY/2+size/2, size, size, colors.fill[playerColors[i]], colors.outline[playerColors[i]], 2)
-                        drawText(playerColors[i], ((i-(playerColors.length-1)/2)*size)-size/2, -screenSizeY/2+size+6, 7, colors.fill[playerColors[i]], colors.outline[playerColors[i]], 1)
+                        drawRect((i-(playerColors.length-1)/2)*size, -screenSizeY/2+size/2, size, size, colors.fill[playerColors[i]], colors.outline[playerColors[i]], 2)
+                        drawText(playerColors[i], (i-(playerColors.length-1)/2)*size, -screenSizeY/2+size+6, 7, colors.fill[playerColors[i]], colors.outline[playerColors[i]], 1)
                     }
                 }
 

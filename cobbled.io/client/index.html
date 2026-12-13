@@ -77,7 +77,7 @@
         } else {
             console.log('%c✅ You\'re local, all good', 'background: rgba(0,255,0,0.2); color: black; font-size: 16px; padding: 4px;')
         }
-        
+
         // Setup
 
         watchFirebaseServers("cobbled4/lobbies")
@@ -140,7 +140,7 @@
             ui.menu.message.textContent = `Connecting to lobby ${lobby.id}`
             ws = new WebSocket(url)
             ws.binaryType = "arraybuffer"
-            
+
             ws.addEventListener('open', () => {
                 console.log(`Connected to websocket of lobby ${id} (${url})`)
                 ws.send(encodePacket(-1, {
@@ -194,7 +194,7 @@
                 default: console.warn(`idk what packet ${packetType} is`) ;return null
             }
         }
-        
+
         function decodePacket(data) {
             let packet = new DataView(data)
             let i = 0
@@ -233,7 +233,7 @@
                 } break
                 default: console.warn(`idk what packet ${packetType} is`) ;break
             }
-            
+
         }
 
         function loadSettings() {
@@ -271,7 +271,7 @@
 
         function frame(now) {
             requestAnimationFrame(frame)
-            
+
             startFrame(now)
 
             // interpolate
@@ -325,7 +325,7 @@
                     cameraX += (cameraTargetX-cameraX)/5
                     cameraY += (cameraTargetY-cameraY)/5
                 }
-                
+
                 // input
                 worldMouseX = (mouseX/scale)+cameraX
                 worldMouseY = (mouseY/scale)+cameraY
@@ -396,7 +396,7 @@ Ready: ${ws ? ws.readyState : 'none'}
 Buffered: ${ws ? ws.bufferedAmount : 'none'}
 Smoothing: ${settings.smoothing == 'predict' ? 'interpolation' : settings.smoothing}
 
-=== LOBBY INFO === 
+=== LOBBY INFO ===
 ID: ${lobby.id} (${lobby.url})
 Gamemode: ${lobby.config.gamemode}
 Closing: ${lobby.closing ? `after this match` : `not yet`}
@@ -423,11 +423,11 @@ Packet Timing: last: ${prev ? `${(curr.timestamp-prev.timestamp).toFixed(1)}` : 
                 if (settings.renderDebugActivation == 'toggle' ? renderDebugOpen : isBindPressed(keybinds.renderDebug)) {
                     for (let i = 0; i < playerColors.length; i++) {
                         let size = 30
-                        drawRect(((i-(playerColors.length-1)/2)*size)-size/2, -screenSizeY/2+size/2, size, size, colors.fill[playerColors[i]], colors.outline[playerColors[i]], 2)
-                        drawText(playerColors[i], ((i-(playerColors.length-1)/2)*size)-size/2, -screenSizeY/2+size+6, 7, colors.fill[playerColors[i]], colors.outline[playerColors[i]], 1)
+                        drawRect((i-(playerColors.length-1)/2)*size, -screenSizeY/2+size/2, size, size, colors.fill[playerColors[i]], colors.outline[playerColors[i]], 2)
+                        drawText(playerColors[i], (i-(playerColors.length-1)/2)*size, -screenSizeY/2+size+6, 7, colors.fill[playerColors[i]], colors.outline[playerColors[i]], 1)
                     }
                 }
-                
+
             }
 
             if (scene == 0) updateMenuBg(dt)
@@ -451,10 +451,10 @@ Packet Timing: last: ${prev ? `${(curr.timestamp-prev.timestamp).toFixed(1)}` : 
                 if (!unlockedColors || !unlockedColors.length) unlockedColors = ['red', 'orange', 'lime', 'blue']
                 unlockedColors = unlockedColors.filter(c => playerColors.includes(c))
                 unlockedColors.sort((a, b) => playerColors.indexOf(a)-playerColors.indexOf(b))
-                
+
                 playerColor = getStoredKey('cobbled_v4_playerColor') || unlockedColors[Math.floor(Math.random()*unlockedColors.length)]
                 if (!unlockedColors.includes(playerColor)) {playerColor = unlockedColors[Math.floor(Math.random()*unlockedColors.length)]}
-            
+
                 coins = Number(getStoredKey('cobbled_v4_coins')) || 0
 
                 try {Object.assign(settings, JSON.parse(getStoredKey('cobbled_v4_settings') || '{}'))} catch {}
